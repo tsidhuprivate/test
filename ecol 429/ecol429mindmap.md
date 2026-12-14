@@ -6,6 +6,7 @@ config:
     minNodeWidth: 0
     wrappingWidth: 400
   themeCSS: |
+    .node .eq { color: #a67c00 !important; }
     .node .cap { font-size: 11px !important; font-weight: normal !important; }
   themeVariables:
     primaryColor: "#e8f5e9"
@@ -24,7 +25,6 @@ flowchart TD
   classDef xs font-size:11px,font-weight:bold
   classDef minor fill:#f5f5f5,stroke:#757575,color:#8a8a8a
   classDef desc font-size:11px,font-style:italic
-  classDef equation color:#a67c00,font-weight:bold
   classDef example fill:#ffe4ec,stroke:#000000,color:#000000,font-weight:normal
 
   BE["Behavioural Ecology"]:::title
@@ -49,9 +49,7 @@ flowchart TD
   AMOEBA["Social Amoebas"]:::sm
   class AMOEBA example
   KSEQ(["equation"]):::desc
-  HAM["Hamilton's Rule"]:::sm
-  HAMEQ["rB − C #gt; 0"]:::sm
-  class HAMEQ equation
+  HAM["Hamilton's Rule<br><span class='eq'>rB − C #gt; 0</span>"]:::sm
   ALTTYPE(["types"]):::desc
   COND["Conditional"]:::md
   FIX["Fixed"]:::md
@@ -89,7 +87,6 @@ flowchart TD
   GSEX --> AMOEBA
   KS --- KSEQ
   KSEQ --> HAM
-  HAM --> HAMEQ
   ALT --- ALTTYPE
   ALTTYPE --> COND
   ALTTYPE --> FIX

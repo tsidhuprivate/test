@@ -12,7 +12,7 @@
   - `:::xs` x-small, 11px
 - Colours: simple green theme (light green `#e8f5e9` fill, green `#2e7d32` borders/lines, dark green `#1b5e20` text); Example nodes light pink (`#ffe4ec`) via `class NODEID example`; the descriptor leading to an example is always `ex.`, also light pink (`class EXDESC example`), placed rightmost under its concept (declare its node and edges last); example text is not bold
 - Non-Important Concepts: placed on the map but not explored further; same style but grey (`#f5f5f5` fill, `#757575` border, `#8a8a8a` lighter grey text) via `class NODEID minor`
-- Equation nodes: the equation itself, dark yellow/gold bold text (`#a67c00`), normal light green box, via `class NODEID equation`; connect directly to the node naming the equation, no descriptor in between; write `>` as `#gt;` and `<` as `#lt;`
+- Equations: shown inside the node that names them, as a second line below the name, same size and weight as the name, gold text (`#a67c00`, `.eq` rule in themeCSS): `X["Name<br><span class='eq'>equation</span>"]:::size`; write `>` as `#gt;` and `<` as `#lt;`
 - Captions: a short note shown inside its concept's box as a second line below the name, x-small (11px), not bold (styled by the `.cap` rule in themeCSS): `X["Name<br><span class='cap'>caption</span>"]:::size`; descriptors connect from the concept as usual
 - Bold: all concept node text is bold (built into the size classes); caption and descriptor text is not
 - Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), rounded pill shape, 11px italic (same as x-small), via `X(["text"]):::desc`; text always lowercase; it can branch to several nodes
@@ -22,7 +22,7 @@
 - Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::lg`), Mutualism (`MUT`, `:::lg`, non-important)
 - Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
 - Group Selection → "ex." (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::sm`
-- Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::sm`) → equation rB − C > 0 (`HAMEQ`, `:::sm`)
+- Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::sm`, with equation rB − C > 0 inside)
 - Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::sm`; captions Gene-Level (in GB) and Genome-Level (in ARMPIT)
 - Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::sm`)
 - Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "ex." (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
