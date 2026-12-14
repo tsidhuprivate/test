@@ -120,16 +120,18 @@ flowchart TD
   CAMO["Camouflage"]:::xl
   DIET["Dietary Preference"]:::xl
   MATE["Mate Choice"]:::xl
+  PZAVOID["Parasitized Avoidance"]:::xl
   SELFTREAT["Self-Treatment"]:::xl
   AVOIDEX(["ex."]):::desc
   HIPPO["Hippo"]:::lg
-  MANDRILL["Mandrills"]:::lg
   CAMOEX(["ex."]):::desc
   ZEBRA["Zebra"]:::lg
+  PZAVOIDEX(["ex."]):::desc
+  MANDRILL["Mandrills"]:::lg
   SELFTREATEX(["ex."]):::desc
   BUMBLE["Bumblebees"]:::lg
   CAPUCHIN2["Capuchins"]:::lg
-  class AVOIDEX,HIPPO,MANDRILL,CAMOEX,ZEBRA,SELFTREATEX,BUMBLE,CAPUCHIN2 example
+  class AVOIDEX,HIPPO,PZAVOIDEX,MANDRILL,CAMOEX,ZEBRA,SELFTREATEX,BUMBLE,CAPUCHIN2 example
 
   COOPTYPE(["type"]):::desc
   ALT["Altruism"]:::lg
@@ -258,12 +260,14 @@ flowchart TD
   PARADEF --> CAMO
   PARADEF --> DIET
   PARADEF --> MATE
+  PARADEF --> PZAVOID
   PARADEF --> SELFTREAT
   AVOID --- AVOIDEX
   AVOIDEX --> HIPPO
-  AVOIDEX --> MANDRILL
   CAMO --- CAMOEX
   CAMOEX --> ZEBRA
+  PZAVOID --- PZAVOIDEX
+  PZAVOIDEX --> MANDRILL
   SELFTREAT --- SELFTREATEX
   SELFTREATEX --> BUMBLE
   SELFTREATEX --> CAPUCHIN2
