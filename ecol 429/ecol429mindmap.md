@@ -2,6 +2,8 @@
 ---
 config:
   theme: base
+  flowchart:
+    minNodeWidth: 0
   themeVariables:
     primaryColor: "#e8f5e9"
     primaryTextColor: "#1b5e20"

@@ -2,6 +2,7 @@
 
 - Mind map: `ecol429mindmap.md`, a Mermaid `flowchart TD` (switched from `mindmap`)
 - Made for mermaid.live: paste the code block from the first `---` to the end
+- Config `flowchart.minNodeWidth: 0` so boxes fit their text (Mermaid otherwise widens every node to 120px)
 - Font size classes, added to the end of a node (e.g. `X["Text"]:::lg`):
   - `:::rootfont` 44px bold (root only; `root` is reserved by Mermaid)
   - `:::xl` 32px bold
