@@ -38,6 +38,19 @@ flowchart TD
   LH["Life History"]:::subtitle
   PARA["Parasitism"]:::subtitle
 
+  LHTRADE(["trade-offs"]):::desc
+  REPROD["Reproduction"]:::xl
+  GROWTH["Growth"]:::xl
+  MATUR["Maturation"]:::xl
+  DISP["Dispersal"]:::xl
+  LONGEV["Longevity"]:::xl
+  REPRODTYPE(["types"]):::desc
+  LACK["Lack's Clutch Size"]:::lg
+  MATURTYPE(["types"]):::desc
+  PRIMI["Primiparity"]:::lg
+  PRIMIGRAPH(["graph"]):::desc
+  SURV["Survivorship Curve"]:::md
+
   COOPTYPE(["type"]):::desc
   ALT["Altruism"]:::lg
   MUT["Mutualism"]:::lg
@@ -92,6 +105,19 @@ flowchart TD
   BE --> GT
   BE --> LH
   BE --> PARA
+
+  LH --- LHTRADE
+  LHTRADE --> REPROD
+  LHTRADE --> GROWTH
+  LHTRADE --> MATUR
+  LHTRADE --> DISP
+  LHTRADE --> LONGEV
+  REPROD --- REPRODTYPE
+  REPRODTYPE --> LACK
+  MATUR --- MATURTYPE
+  MATURTYPE --> PRIMI
+  PRIMI --- PRIMIGRAPH
+  PRIMIGRAPH --> SURV
 
   GT --> COOP
   GT --> COMP

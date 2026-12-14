@@ -31,5 +31,8 @@
 - Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::sm`)
 - Eusociality → "requirements" (`EUREQ`) → Cooperative Brood Care (`BROOD`), Overlapping Generations (`OVERLAP`), Reproductive ↔ Non-reproductive (`REPRO`); Eusociality → "ex." (`EUEX`) → Hymenoptera (`HYMEN`), Termites (`TERM`), pink; all `:::xs`
 - Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "ex." (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
+- Life History → "trade-offs" (`LHTRADE`) → Reproduction (`REPROD`), Growth (`GROWTH`), Maturation (`MATUR`), Dispersal (`DISP`), Longevity (`LONGEV`), all `:::xl`
+- Reproduction → "types" (`REPRODTYPE`) → Lack's Clutch Size (`LACK`, `:::lg`)
+- Maturation → "types" (`MATURTYPE`) → Primiparity (`PRIMI`, `:::lg`) → "graph" (`PRIMIGRAPH`) → Survivorship Curve (`SURV`, `:::md`)
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase, ↔ = two-way/between (e.g. N ↓, Extinction rate ↑)
 - To do: subtopics and course content, to be provided
