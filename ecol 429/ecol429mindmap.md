@@ -108,6 +108,10 @@ flowchart TD
   GIARDIA["Giardia"]:::sm
   INDACTEX(["ex."]):::desc
   TREMA["Trematode"]:::sm
+  TREMATYPE(["types"]):::desc
+  LANCET["Lancet Liver Fluke"]:::xs
+  GIANTFLUKE["Giant Liver Fluke"]:::xs
+  class TREMATYPE,LANCET,GIANTFLUKE example
   INDPASEX(["ex."]):::desc
   LUNG["Lungworm"]:::sm
   VECEX(["ex."]):::desc
@@ -251,6 +255,9 @@ flowchart TD
   DIRPASEX --> GIARDIA
   INDACT --- INDACTEX
   INDACTEX --> TREMA
+  TREMA --- TREMATYPE
+  TREMATYPE --> LANCET
+  TREMATYPE --> GIANTFLUKE
   INDPAS --- INDPASEX
   INDPASEX --> LUNG
   VECTOR --- VECEX
