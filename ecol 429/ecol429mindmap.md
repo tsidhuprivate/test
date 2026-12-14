@@ -48,6 +48,10 @@ flowchart TD
   MATUR["Maturation"]:::xl
   DISP["Dispersal"]:::xl
   LONGEV["Longevity"]:::xl
+  LONGEX(["ex."]):::desc
+  class LONGEX example
+  FRUITFLY["Fruit Flies"]:::lg
+  class FRUITFLY example
   REPRODTYPE(["types"]):::desc
   LACK["Lack's Clutch Size"]:::lg
   MATURTYPE(["types"]):::desc
@@ -141,6 +145,8 @@ flowchart TD
   LHTRADE --> MATUR
   LHTRADE --> DISP
   LHTRADE --> LONGEV
+  LONGEV --- LONGEX
+  LONGEX --> FRUITFLY
   REPROD --- REPRODTYPE
   REPRODTYPE --> LACK
   MATUR --- MATURTYPE

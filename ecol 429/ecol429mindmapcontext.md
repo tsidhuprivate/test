@@ -32,7 +32,7 @@
 - Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::sm`)
 - Eusociality → "requirements" (`EUREQ`) → Cooperative Brood Care (`BROOD`), Overlapping Generations (`OVERLAP`), Reproductive ↔ Non-reproductive (`REPRO`); Eusociality → "ex." (`EUEX`) → Hymenoptera (`HYMEN`), Termites (`TERM`), pink; all `:::xs`
 - Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "ex." (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
-- Life History → "trade-offs" (`LHTRADE`) → Reproduction (`REPROD`), Growth (`GROWTH`), Maturation (`MATUR`), Dispersal (`DISP`), Longevity (`LONGEV`), all `:::xl`
+- Life History → "trade-offs" (`LHTRADE`) → Reproduction (`REPROD`), Growth (`GROWTH`), Maturation (`MATUR`), Dispersal (`DISP`), Longevity (`LONGEV`), all `:::xl`; Longevity → "ex." (`LONGEX`) → Fruit Flies (`FRUITFLY`, pink, `:::lg`)
 - Reproduction → "types" (`REPRODTYPE`) → Lack's Clutch Size (`LACK`, `:::lg`)
 - Maturation → "types" (`MATURTYPE`) → Primiparity (`PRIMI`, `:::lg`) → "graph" (`PRIMIGRAPH`) → Survivorship Curve (`SURV`, `:::md`); Primiparity → "ex." (`PRIMIEX`) → Red Deer (`REDDEER`, pink, `:::md`)
 - Parasitism (left to right) → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); all `:::xl`
