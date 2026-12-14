@@ -33,10 +33,10 @@ flowchart TD
   MUT["Mutualism"]:::lg
   class MUT minor
 
-  ALTTHEORY(["Theories"]):::desc
+  ALTTHEORY(["theories"]):::desc
   GS["Group Selection"]:::md
   KS["Kin Selection"]:::md
-  ALTTYPE(["Types"]):::desc
+  ALTTYPE(["types"]):::desc
   COND["Conditional"]:::md
   FIX["Fixed"]:::md
 
