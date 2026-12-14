@@ -48,6 +48,23 @@ flowchart TD
   MATUR["Maturation"]:::xl
   DISP["Dispersal"]:::xl
   LONGEV["Longevity"]:::xl
+  LONGTOP(["topics"]):::desc
+  MENO["Menopause"]:::lg
+  SENES["Senescence"]:::lg
+  MENOTHEORY(["theories"]):::desc
+  GRANDMA["Grandmother Effect"]:::md
+  SENTHEORY(["theories"]):::desc
+  METAB["Metabolic Rate"]:::md
+  OXID["Oxidative Damage"]:::md
+  MUTACC["Mutation Accumulation"]:::md
+  ANTAG["Antagonistic Pleiotropy"]:::md
+  DISPSOMA["Disposable Soma"]:::md
+  ANTAGEX(["ex."]):::desc
+  HUNT["Huntington's Disease"]:::sm
+  PROSTATE["Prostate Cancer"]:::sm
+  SOMAEX(["ex."]):::desc
+  SOMADEER["Red Deer"]:::sm
+  class ANTAGEX,HUNT,PROSTATE,SOMAEX,SOMADEER example
   LONGEX(["ex."]):::desc
   class LONGEX example
   FRUITFLY["Fruit Flies"]:::lg
@@ -145,6 +162,22 @@ flowchart TD
   LHTRADE --> MATUR
   LHTRADE --> DISP
   LHTRADE --> LONGEV
+  LONGEV --- LONGTOP
+  LONGTOP --> MENO
+  LONGTOP --> SENES
+  MENO --- MENOTHEORY
+  MENOTHEORY --> GRANDMA
+  SENES --- SENTHEORY
+  SENTHEORY --> METAB
+  SENTHEORY --> OXID
+  SENTHEORY --> MUTACC
+  SENTHEORY --> ANTAG
+  SENTHEORY --> DISPSOMA
+  ANTAG --- ANTAGEX
+  ANTAGEX --> HUNT
+  ANTAGEX --> PROSTATE
+  DISPSOMA --- SOMAEX
+  SOMAEX --> SOMADEER
   LONGEV --- LONGEX
   LONGEX --> FRUITFLY
   REPROD --- REPRODTYPE
