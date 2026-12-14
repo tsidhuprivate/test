@@ -23,7 +23,7 @@ flowchart TD
   classDef minor fill:#f5f5f5,stroke:#757575,color:#8a8a8a
   classDef desc font-size:11px,font-style:italic
   classDef equation color:#a67c00,font-weight:bold
-  classDef caption font-size:11px,font-weight:normal
+  classDef caption font-size:11px,font-weight:normal,fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px
   classDef example fill:#ffe4ec,stroke:#000000,color:#000000,font-weight:normal
 
   BE["Behavioural Ecology"]:::title
@@ -60,8 +60,8 @@ flowchart TD
   NEST["Nest Association"]:::sm
   FIXMECH(["mechanisms"]):::desc
   EUSOC["Eusociality"]:::sm
-  GBCAP["Gene-Level"]
-  ARMCAP["Genome-Level"]
+  GBCAP@{ shape: text, label: "Gene-Level" }
+  ARMCAP@{ shape: text, label: "Genome-Level" }
   class GBCAP,ARMCAP caption
   GBFUNC(["functions"]):::desc
   GBSIG["Signal"]:::xs
