@@ -13,7 +13,7 @@
 - Colours: simple green theme (light green `#e8f5e9` fill, green `#2e7d32` borders/lines, dark green `#1b5e20` text); Example nodes light pink (`#ffe4ec`) via `class NODEID example`; the descriptor leading to an example is always `ex.`, also light pink (`class EXDESC example`), placed rightmost under its concept (declare its node and edges last); example text is not bold
 - Non-Important Concepts: placed on the map but not explored further; same style but grey (`#f5f5f5` fill, `#757575` border, `#8a8a8a` lighter grey text) via `class NODEID minor`
 - Equation nodes: the equation itself, dark yellow/gold bold text (`#a67c00`), normal light green box, via `class NODEID equation`; connect directly to the node naming the equation, no descriptor in between; write `>` as `#gt;` and `<` as `#lt;`
-- Caption nodes: short note on a node; tight rectangle in the normal green theme (`X@{ shape: text, label: "text" }` plus `class X caption`, which adds the border with less padding than a normal box); always x-small size (11px, same as `xs`, set by the caption class, so never add a size class to a caption); not bold, not italic; sits directly below its node via an invisible line `NODE ~~~ X`; if the node has descriptors, connect them from the caption instead (`X --- DESC`) so they come after it
+- Captions: a short note shown inside its concept's box as a second line below the name, x-small (11px), not bold (styled by the `.cap` rule in themeCSS): `X["Name<br><span class='cap'>caption</span>"]:::size`; descriptors connect from the concept as usual
 - Bold: all concept node text is bold (built into the size classes); caption and descriptor text is not
 - Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), rounded pill shape, 11px italic (same as x-small), via `X(["text"]):::desc`; text always lowercase; it can branch to several nodes
 - Lines: no line labels; concept → descriptor is a plain line `A --- D` (no arrowhead); descriptor → concept has an arrow `D --> B`
@@ -23,7 +23,7 @@
 - Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
 - Group Selection → "ex." (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::sm`
 - Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::sm`) → equation rB − C > 0 (`HAMEQ`, `:::sm`)
-- Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::sm`; captions Gene-Level (`GBCAP`) and Genome-Level (`ARMCAP`)
+- Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::sm`; captions Gene-Level (in GB) and Genome-Level (in ARMPIT)
 - Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::sm`)
 - Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "ex." (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase (e.g. N ↓, Extinction rate ↑)

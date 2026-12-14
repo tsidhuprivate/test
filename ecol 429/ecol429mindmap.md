@@ -5,6 +5,8 @@ config:
   flowchart:
     minNodeWidth: 0
     wrappingWidth: 400
+  themeCSS: |
+    .node .cap { font-size: 11px !important; font-weight: normal !important; }
   themeVariables:
     primaryColor: "#e8f5e9"
     primaryTextColor: "#1b5e20"
@@ -23,7 +25,6 @@ flowchart TD
   classDef minor fill:#f5f5f5,stroke:#757575,color:#8a8a8a
   classDef desc font-size:11px,font-style:italic
   classDef equation color:#a67c00,font-weight:bold
-  classDef caption font-size:11px,font-weight:normal,fill:#e8f5e9,stroke:#2e7d32,stroke-width:1px
   classDef example fill:#ffe4ec,stroke:#000000,color:#000000,font-weight:normal
 
   BE["Behavioural Ecology"]:::title
@@ -55,14 +56,11 @@ flowchart TD
   COND["Conditional"]:::md
   FIX["Fixed"]:::md
   CONDMECH(["mechanisms"]):::desc
-  GB["Green Beard Effect"]:::sm
-  ARMPIT["Armpit Effect"]:::sm
+  GB["Green Beard Effect<br><span class='cap'>Gene-Level</span>"]:::sm
+  ARMPIT["Armpit Effect<br><span class='cap'>Genome-Level</span>"]:::sm
   NEST["Nest Association"]:::sm
   FIXMECH(["mechanisms"]):::desc
   EUSOC["Eusociality"]:::sm
-  GBCAP@{ shape: text, label: "Gene-Level" }
-  ARMCAP@{ shape: text, label: "Genome-Level" }
-  class GBCAP,ARMCAP caption
   GBFUNC(["functions"]):::desc
   GBSIG["Signal"]:::xs
   GBREC["Recognize"]:::xs
@@ -101,12 +99,10 @@ flowchart TD
   CONDMECH --> NEST
   FIX --- FIXMECH
   FIXMECH --> EUSOC
-  GB ~~~ GBCAP
-  ARMPIT ~~~ ARMCAP
-  GBCAP --- GBFUNC
+  GB --- GBFUNC
   GBFUNC --> GBSIG
   GBFUNC --> GBREC
   GBFUNC --> GBALT
-  GBCAP --- GBEX
+  GB --- GBEX
   GBEX --> FIREANT
 ```
