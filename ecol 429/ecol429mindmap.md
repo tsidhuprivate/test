@@ -44,6 +44,11 @@ flowchart TD
   PARASITES["Parasites"]:::xl
   HOSTS["Hosts"]:::xl
   SEXDIFF(["sex differences"]):::desc
+  SDHORM["Hormonal"]:::lg
+  SDBEHAV["Behavioral"]:::lg
+  SDENERGY["Energetic Trade-offs"]:::lg
+  SDSEXSEL["Sexual Selection"]:::lg
+  SDECO["Ecological"]:::lg
 
   LHTRADE(["trade-offs"]):::desc
   REPROD["Reproduction"]:::xl
@@ -262,6 +267,11 @@ flowchart TD
   ENDOTYPE --> INTRA
   HOSTS --- PARADEF
   HOSTS --- SEXDIFF
+  SEXDIFF --> SDHORM
+  SEXDIFF --> SDBEHAV
+  SEXDIFF --> SDENERGY
+  SEXDIFF --> SDSEXSEL
+  SEXDIFF --> SDECO
   PARADEF --> AVOID
   PARADEF --> CAMO
   PARADEF --> DIET
