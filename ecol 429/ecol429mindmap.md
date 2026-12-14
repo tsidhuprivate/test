@@ -71,6 +71,7 @@ flowchart TD
   class FRUITFLY example
   REPRODTYPE(["types"]):::desc
   LACK["Lack's Clutch Size"]:::lg
+  FREQ["Frequency"]:::lg
   MATURTYPE(["types"]):::desc
   PRIMI["Primiparity"]:::lg
   PRIMIGRAPH(["graph"]):::desc
@@ -182,6 +183,7 @@ flowchart TD
   LONGEX --> FRUITFLY
   REPROD --- REPRODTYPE
   REPRODTYPE --> LACK
+  REPRODTYPE --> FREQ
   MATUR --- MATURTYPE
   MATURTYPE --> PRIMI
   PRIMI --- PRIMIGRAPH
