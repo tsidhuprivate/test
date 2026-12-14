@@ -36,6 +36,13 @@ flowchart TD
   ALTTHEORY(["theories"]):::desc
   GS["Group Selection"]:::md
   KS["Kin Selection"]:::md
+  GSEX(["example"]):::desc
+  AMOEBA["Social Amoebas"]:::sm
+  class AMOEBA example
+  GSCOND(["conditions"]):::desc
+  SMALLN["N 🤏"]:::sm
+  ISO["Isolated"]:::sm
+  EXTRATE["Extinction rate ⬆️"]:::sm
   ALTTYPE(["types"]):::desc
   COND["Conditional"]:::md
   FIX["Fixed"]:::md
@@ -51,6 +58,12 @@ flowchart TD
   ALT --> ALTTHEORY
   ALTTHEORY --> GS
   ALTTHEORY --> KS
+  GS --> GSEX
+  GSEX --> AMOEBA
+  GS --> GSCOND
+  GSCOND --> SMALLN
+  GSCOND --> ISO
+  GSCOND --> EXTRATE
   ALT --> ALTTYPE
   ALTTYPE --> COND
   ALTTYPE --> FIX
