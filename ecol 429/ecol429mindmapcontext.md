@@ -1,13 +1,14 @@
 # ECOL 429 Mind Map: Context
 
-- Mind map: `ecol429mindmap.md` (Mermaid `mindmap`)
-- Made for mermaid.live: paste the code block from the first `---` to the end
-- Font size classes, on their own line below a node at the same indent:
-  - `:::root` 44px bold (root only)
+- Mind map: `ecol429mindmap.md`, a Mermaid `flowchart TD` (switched from `mindmap` so lines can have labels)
+- Made for mermaid.live: paste the contents of the code block
+- Font size classes, added to the end of a node (e.g. `X["Text"]:::lg`):
+  - `:::rootfont` 44px bold (root only; `root` is reserved by Mermaid)
   - `:::xl` 32px bold
   - `:::lg` 24px
   - `:::md` 18px
   - `:::sm` 13px
-- Root: Behavioural Ecology (`:::root`)
-- Main topics (`:::lg`): Cooperation, Life History, Parasitism
+- Labelled line: `A -->|"label text"| B`
+- Root: Behavioural Ecology, `BE((...)):::rootfont`
+- Main topics (`:::lg`): Cooperation (`COOP`), Life History (`LH`), Parasitism (`PARA`)
 - To do: subtopics and course content, to be provided

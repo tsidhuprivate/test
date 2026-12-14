@@ -1,27 +1,27 @@
 # ECOL 429 Mind Map
 
-Copy everything inside the code block below (from `---` down to the last line) and paste it into https://mermaid.live.
+Paste everything inside the code block below into https://mermaid.live.
 
-Font sizes: put `:::root` (root only), `:::xl`, `:::lg`, `:::md` or `:::sm` on its own line directly below a node, indented the same as that node.
+Font sizes: add `:::rootfont` (root only), `:::xl`, `:::lg`, `:::md` or `:::sm` to the end of a node.
+
+Labelled lines: `A -->|"label text"| B`
 
 ```mermaid
----
-config:
-  themeCSS: |
-    .root text, .root span, .root p { font-size: 44px !important; font-weight: bold; }
-    .xl text, .xl span, .xl p { font-size: 32px !important; font-weight: bold; }
-    .lg text, .lg span, .lg p { font-size: 24px !important; }
-    .md text, .md span, .md p { font-size: 18px !important; }
-    .sm text, .sm span, .sm p { font-size: 13px !important; }
----
-mindmap
-  %% Font sizes: :::root (root only), :::xl, :::lg, :::md or :::sm on the line right below a node
-  root((Behavioural Ecology))
-  :::root
-    Cooperation
-    :::lg
-    Life History
-    :::lg
-    Parasitism
-    :::lg
+flowchart TD
+  %% Font sizes: add :::rootfont (root only), :::xl, :::lg, :::md or :::sm to the end of a node
+  %% Labelled line example: A -->|"label text"| B
+  classDef rootfont font-size:44px,font-weight:bold
+  classDef xl font-size:32px,font-weight:bold
+  classDef lg font-size:24px
+  classDef md font-size:18px
+  classDef sm font-size:13px
+
+  BE(("Behavioural Ecology")):::rootfont
+  COOP["Cooperation"]:::lg
+  LH["Life History"]:::lg
+  PARA["Parasitism"]:::lg
+
+  BE --> COOP
+  BE --> LH
+  BE --> PARA
 ```
