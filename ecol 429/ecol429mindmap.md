@@ -51,6 +51,16 @@ flowchart TD
   ALTTYPE(["types"]):::desc
   COND["Conditional"]:::md
   FIX["Fixed"]:::md
+  CONDMECH(["mechanisms"]):::desc
+  GB["Green Beard Effect"]:::sm
+  ARMPIT["Armpit Effect"]:::sm
+  GBFUNC(["functions"]):::desc
+  GBSIG["Signal"]:::xs
+  GBREC["Recognize"]:::xs
+  GBALT["Altruize"]:::xs
+  GBEX(["example"]):::desc
+  FIREANT["Fire Ants"]:::xs
+  class FIREANT example
 
   BE --> COOP
   BE --> LH
@@ -75,4 +85,13 @@ flowchart TD
   ALT --> ALTTYPE
   ALTTYPE --> COND
   ALTTYPE --> FIX
+  COND --> CONDMECH
+  CONDMECH --> GB
+  CONDMECH --> ARMPIT
+  GB --> GBFUNC
+  GBFUNC --> GBSIG
+  GBFUNC --> GBREC
+  GBFUNC --> GBALT
+  GB --> GBEX
+  GBEX --> FIREANT
 ```

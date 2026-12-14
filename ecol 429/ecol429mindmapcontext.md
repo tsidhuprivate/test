@@ -21,5 +21,7 @@
 - Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
 - Group Selection → "example" (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::sm`
 - Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::sm`) → equation rB − C > 0 (`HAMEQ`, `:::sm`)
+- Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), both `:::sm`
+- Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "example" (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase (e.g. N ↓, Extinction rate ↑)
 - To do: subtopics and course content, to be provided
