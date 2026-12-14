@@ -17,6 +17,7 @@ flowchart TD
   classDef md font-size:18px
   classDef sm font-size:13px
   classDef minor fill:#f5f5f5,stroke:#757575,color:#424242
+  classDef desc font-size:13px,font-style:italic
   classDef example fill:#ffc0cb,stroke:#000000,color:#000000
 
   BE(("Behavioural Ecology")):::rootfont
@@ -24,7 +25,7 @@ flowchart TD
   LH["Life History"]:::lg
   PARA["Parasitism"]:::lg
 
-  COOPTYPE@{ shape: sm-circ }
+  COOPTYPE["type"]:::desc
   ALT["Altruism"]:::md
   MUT["Mutualism"]:::md
   class MUT minor
@@ -33,7 +34,7 @@ flowchart TD
   BE --> LH
   BE --> PARA
 
-  COOP ---|"type"| COOPTYPE
+  COOP --> COOPTYPE
   COOPTYPE --> ALT
   COOPTYPE --> MUT
 ```
