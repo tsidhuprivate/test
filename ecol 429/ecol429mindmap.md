@@ -93,10 +93,10 @@ flowchart TD
   CONDMECH --> ARMPIT
   GB ~~~ GBCAP
   ARMPIT ~~~ ARMCAP
-  GB --- GBFUNC
+  GBCAP --- GBFUNC
   GBFUNC --> GBSIG
   GBFUNC --> GBREC
   GBFUNC --> GBALT
-  GB --- GBEX
+  GBCAP --- GBEX
   GBEX --> FIREANT
 ```
