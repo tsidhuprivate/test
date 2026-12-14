@@ -20,12 +20,12 @@ flowchart TD
   classDef desc font-size:13px,font-style:italic
   classDef example fill:#ffc0cb,stroke:#000000,color:#000000
 
-  BE(("Behavioural Ecology")):::rootfont
+  BE["Behavioural Ecology"]:::rootfont
   COOP["Cooperation"]:::lg
   LH["Life History"]:::lg
   PARA["Parasitism"]:::lg
 
-  COOPTYPE["type"]:::desc
+  COOPTYPE(["type"]):::desc
   ALT["Altruism"]:::md
   MUT["Mutualism"]:::md
   class MUT minor

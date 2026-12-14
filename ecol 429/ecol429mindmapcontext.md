@@ -10,9 +10,9 @@
   - `:::sm` 13px
 - Colours: simple green theme (light green `#e8f5e9` fill, green `#2e7d32` borders/lines, dark green `#1b5e20` text); Example nodes pink (`#ffc0cb`) via `class NODEID example`
 - Non-Important Concepts: placed on the map but not explored further; same style but grey (`#f5f5f5` fill, `#757575` border, `#424242` text) via `class NODEID minor`
-- Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), 13px italic, via `X["text"]:::desc`; it can branch to several nodes
+- Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), rounded pill shape, 13px italic, via `X(["text"]):::desc`; it can branch to several nodes
 - Lines: plain `A --> B`, no line labels
-- Root: Behavioural Ecology, `BE((...)):::rootfont`
+- Root: Behavioural Ecology, rectangle, `BE["..."]:::rootfont`
 - Main topics (`:::lg`): Cooperation (`COOP`), Life History (`LH`), Parasitism (`PARA`)
 - Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::md`), Mutualism (`MUT`, `:::md`, non-important)
 - To do: subtopics and course content, to be provided
