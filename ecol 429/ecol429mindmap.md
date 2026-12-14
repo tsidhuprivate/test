@@ -22,6 +22,7 @@ flowchart TD
   classDef minor fill:#f5f5f5,stroke:#757575,color:#8a8a8a
   classDef desc font-size:11px,font-style:italic
   classDef equation color:#a67c00,font-weight:bold
+  classDef caption fill:none,stroke:none,font-size:14px
   classDef example fill:#ffe4ec,stroke:#000000,color:#000000
 
   BE["Behavioural Ecology"]:::title
@@ -54,6 +55,8 @@ flowchart TD
   CONDMECH(["mechanisms"]):::desc
   GB["Green Beard Effect"]:::sm
   ARMPIT["Armpit Effect"]:::sm
+  GBCAP["Gene-Level"]:::caption
+  ARMCAP["Genome-Level"]:::caption
   GBFUNC(["functions"]):::desc
   GBSIG["Signal"]:::xs
   GBREC["Recognize"]:::xs
@@ -88,6 +91,8 @@ flowchart TD
   COND --- CONDMECH
   CONDMECH --> GB
   CONDMECH --> ARMPIT
+  GB ~~~ GBCAP
+  ARMPIT ~~~ ARMCAP
   GB --- GBFUNC
   GBFUNC --> GBSIG
   GBFUNC --> GBREC
