@@ -24,7 +24,14 @@ flowchart TD
   LH["Life History"]:::lg
   PARA["Parasitism"]:::lg
 
+  ALT["Altruism"]:::md
+  MUT["Mutualism"]:::md
+  class MUT minor
+
   BE --> COOP
   BE --> LH
   BE --> PARA
+
+  COOP -->|"type"| ALT
+  COOP -->|"type"| MUT
 ```

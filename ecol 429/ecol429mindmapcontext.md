@@ -13,4 +13,5 @@
 - Labelled line: `A -->|"label text"| B`
 - Root: Behavioural Ecology, `BE((...)):::rootfont`
 - Main topics (`:::lg`): Cooperation (`COOP`), Life History (`LH`), Parasitism (`PARA`)
+- Cooperation types (`:::md`, lines labelled "type"): Altruism (`ALT`), Mutualism (`MUT`, non-important)
 - To do: subtopics and course content, to be provided
