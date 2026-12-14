@@ -17,6 +17,7 @@
 - Captions: a short note shown inside its concept's box as a second line below the name, x-small (11px), not bold (styled by the `.cap` rule in themeCSS): `X["Name<br><span class='cap'>caption</span>"]:::size`; descriptors connect from the concept as usual
 - Bold: all concept node text is bold (built into the size classes); caption and descriptor text is not
 - Left-to-right order of siblings follows the order their nodes and edges are declared
+- Loops (e.g. life cycles): chain nodes with arrows, no descriptors, and close with an arrow back to the start (`A --> B`, `B --> C`, `C --> A`); nodes in a loop off an example are pink too
 - Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), rounded pill shape, 11px italic (same as x-small), via `X(["text"]):::desc`; text always lowercase; it can branch to several nodes
 - Lines: no line labels; concept → descriptor is a plain line `A --- D` (no arrowhead); descriptor → concept has an arrow `D --> B`
 - Root: Behavioural Ecology, rectangle, `BE["..."]:::title`
@@ -42,7 +43,7 @@
 - Parasitism → Parasites (`PARASITES`), Hosts (`HOSTS`), both `:::xl`
 - Parasites (left to right) → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); all `:::lg`
 - Direct → "type" (`DIRTYPE`) → Active (`DIRACT`), Passive (`DIRPAS`); Indirect → "type" (`INDTYPE`) → Active (`INDACT`), Passive (`INDPAS`); all `:::md`
-- Transmission examples (pink): Direct Active → Hookworm (`HOOK`), Direct Passive → Giardia (`GIARDIA`), Indirect Active → Trematode (`TREMA`) → pink "types" (`TREMATYPE`) → Lancet Liver Fluke (`LANCET`), Giant Liver Fluke (`GIANTFLUKE`), pink `:::xs`, Indirect Passive → Lungworm (`LUNG`), all `:::sm`; Vector-mediated → Malaria (`MALARIA`, `:::md`)
+- Transmission examples (pink): Direct Active → Hookworm (`HOOK`), Direct Passive → Giardia (`GIARDIA`), Indirect Active → Trematode (`TREMA`) → pink "types" (`TREMATYPE`) → Lancet Liver Fluke (`LANCET`, life-cycle loop → Snail (`LLFSNAIL`) → Ant (`LLFANT`) → Cattle (`LLFCATTLE`) → back), Giant Liver Fluke (`GIANTFLUKE`), pink `:::xs`, Indirect Passive → Lungworm (`LUNG`), all `:::sm`; Vector-mediated → Malaria (`MALARIA`, `:::md`)
 - Hosts → "defence" (`PARADEF`), "sex differences" (`SEXDIFF`) → Hormonal (`SDHORM`), Behavioral (`SDBEHAV`), Energetic Trade-offs (`SDENERGY`), Sexual Selection (`SDSEXSEL`), Ecological (`SDECO`), all `:::lg`
 - Defence → Parasite Avoidance (`AVOID`, avoiding parasites), Camouflage (`CAMO`), Dietary Preference (`DIET`), Mate Choice (`MATE`), Parasitized Avoidance (`PZAVOID`, avoiding infected individuals), Self-Treatment (`SELFTREAT`), all `:::lg`
 - Defence examples (pink, `:::md`): Parasite Avoidance → Hippo (`HIPPO`); Parasitized Avoidance → Mandrills (`MANDRILL`); Camouflage → Zebra (`ZEBRA`); Self-Treatment → Bumblebees (`BUMBLE`), Capuchins (`CAPUCHIN2`)

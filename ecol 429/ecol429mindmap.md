@@ -111,6 +111,10 @@ flowchart TD
   TREMATYPE(["types"]):::desc
   LANCET["Lancet Liver Fluke"]:::xs
   GIANTFLUKE["Giant Liver Fluke"]:::xs
+  LLFSNAIL["Snail"]:::xs
+  LLFANT["Ant"]:::xs
+  LLFCATTLE["Cattle"]:::xs
+  class LLFSNAIL,LLFANT,LLFCATTLE example
   class TREMATYPE,LANCET,GIANTFLUKE example
   INDPASEX(["ex."]):::desc
   LUNG["Lungworm"]:::sm
@@ -258,6 +262,10 @@ flowchart TD
   TREMA --- TREMATYPE
   TREMATYPE --> LANCET
   TREMATYPE --> GIANTFLUKE
+  LANCET --> LLFSNAIL
+  LLFSNAIL --> LLFANT
+  LLFANT --> LLFCATTLE
+  LLFCATTLE --> LANCET
   INDPAS --- INDPASEX
   INDPASEX --> LUNG
   VECTOR --- VECEX
