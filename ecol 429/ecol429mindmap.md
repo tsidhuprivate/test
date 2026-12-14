@@ -54,6 +54,10 @@ flowchart TD
   PRIMI["Primiparity"]:::lg
   PRIMIGRAPH(["graph"]):::desc
   SURV["Survivorship Curve"]:::md
+  PRIMIEX(["ex."]):::desc
+  class PRIMIEX example
+  REDDEER["Red Deer"]:::md
+  class REDDEER example
 
   PARATRANS(["transmission"]):::desc
   DIRECT["Direct"]:::xl
@@ -143,6 +147,8 @@ flowchart TD
   MATURTYPE --> PRIMI
   PRIMI --- PRIMIGRAPH
   PRIMIGRAPH --> SURV
+  PRIMI --- PRIMIEX
+  PRIMIEX --> REDDEER
 
   PARA --- PARATRANS
   PARATRANS --> DIRECT

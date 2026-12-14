@@ -34,7 +34,7 @@
 - Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "ex." (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
 - Life History → "trade-offs" (`LHTRADE`) → Reproduction (`REPROD`), Growth (`GROWTH`), Maturation (`MATUR`), Dispersal (`DISP`), Longevity (`LONGEV`), all `:::xl`
 - Reproduction → "types" (`REPRODTYPE`) → Lack's Clutch Size (`LACK`, `:::lg`)
-- Maturation → "types" (`MATURTYPE`) → Primiparity (`PRIMI`, `:::lg`) → "graph" (`PRIMIGRAPH`) → Survivorship Curve (`SURV`, `:::md`)
+- Maturation → "types" (`MATURTYPE`) → Primiparity (`PRIMI`, `:::lg`) → "graph" (`PRIMIGRAPH`) → Survivorship Curve (`SURV`, `:::md`); Primiparity → "ex." (`PRIMIEX`) → Red Deer (`REDDEER`, pink, `:::md`)
 - Parasitism (left to right) → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); all `:::xl`
 - Direct → "type" (`DIRTYPE`) → Active (`DIRACT`), Passive (`DIRPAS`); Indirect → "type" (`INDTYPE`) → Active (`INDACT`), Passive (`INDPAS`); all `:::lg`
 - Endoparasites → "types" (`ENDOTYPE`) → Extracellular (`EXTRA`), Intracellular (`INTRA`), both `:::lg`
