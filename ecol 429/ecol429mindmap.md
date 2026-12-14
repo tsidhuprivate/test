@@ -40,6 +40,12 @@ flowchart TD
   ALTTHEORY(["theories"]):::desc
   GS["Group Selection"]:::md
   KS["Kin Selection"]:::md
+  RECIP["Reciprocity"]:::md
+  ENFORCE["Enforcement"]:::md
+  RECEX(["ex."]):::desc
+  class RECEX example
+  VAMP["Vampire Blood Sharing"]:::sm
+  class VAMP example
   GSCOND(["conditions"]):::desc
   SMALLN["N ↓"]:::sm
   ISO["Isolated"]:::sm
@@ -88,6 +94,10 @@ flowchart TD
   ALT --- ALTTHEORY
   ALTTHEORY --> GS
   ALTTHEORY --> KS
+  ALTTHEORY --> RECIP
+  ALTTHEORY --> ENFORCE
+  RECIP --- RECEX
+  RECEX --> VAMP
   GS --- GSCOND
   GSCOND --> SMALLN
   GSCOND --> ISO

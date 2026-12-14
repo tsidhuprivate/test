@@ -20,7 +20,8 @@
 - Root: Behavioural Ecology, rectangle, `BE["..."]:::title`
 - Main topics (`:::xl`): Cooperation (`COOP`), Life History (`LH`), Parasitism (`PARA`)
 - Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::lg`), Mutualism (`MUT`, `:::lg`, non-important)
-- Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
+- Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`), Reciprocity (`RECIP`), Enforcement (`ENFORCE`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
+- Reciprocity → "ex." (`RECEX`) → Vampire Blood Sharing (`VAMP`, pink, `:::sm`)
 - Group Selection → "ex." (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::sm`
 - Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::sm`, with equation rB − C > 0 inside)
 - Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::sm`; captions Gene-Level (in GB) and Genome-Level (in ARMPIT)
