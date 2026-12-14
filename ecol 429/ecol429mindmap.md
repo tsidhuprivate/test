@@ -17,9 +17,10 @@ config:
     background: "#ffffff"
 ---
 flowchart TD
-  classDef title font-size:44px,font-weight:bold
-  classDef xl font-size:32px,font-weight:bold
-  classDef lg font-size:24px,font-weight:bold
+  classDef title font-size:48px,font-weight:bold
+  classDef subtitle font-size:36px,font-weight:bold
+  classDef xl font-size:28px,font-weight:bold
+  classDef lg font-size:22px,font-weight:bold
   classDef md font-size:18px,font-weight:bold
   classDef sm font-size:14px,font-weight:bold
   classDef xs font-size:11px,font-weight:bold
@@ -28,48 +29,48 @@ flowchart TD
   classDef example fill:#ffe4ec,stroke:#000000,color:#000000,font-weight:normal
 
   BE["Behavioural Ecology"]:::title
-  GT["Game Theory"]:::xl
-  COOP["Cooperation"]:::lg
-  COMP["Competition"]:::lg
+  GT["Game Theory"]:::subtitle
+  COOP["Cooperation"]:::xl
+  COMP["Competition"]:::xl
   COMPTYPE(["type"]):::desc
-  SELF["Selfishness"]:::md
-  SPITE["Spite"]:::md
-  LH["Life History"]:::xl
-  PARA["Parasitism"]:::xl
+  SELF["Selfishness"]:::lg
+  SPITE["Spite"]:::lg
+  LH["Life History"]:::subtitle
+  PARA["Parasitism"]:::subtitle
 
   COOPTYPE(["type"]):::desc
-  ALT["Altruism"]:::md
-  MUT["Mutualism"]:::md
+  ALT["Altruism"]:::lg
+  MUT["Mutualism"]:::lg
   class MUT minor
 
   ALTTHEORY(["theories"]):::desc
-  GS["Group Selection"]:::sm
-  KS["Kin Selection"]:::sm
-  RECIP["Reciprocity"]:::sm
-  ENFORCE["Enforcement"]:::sm
+  GS["Group Selection"]:::md
+  KS["Kin Selection"]:::md
+  RECIP["Reciprocity"]:::md
+  ENFORCE["Enforcement"]:::md
   RECEX(["ex."]):::desc
   class RECEX example
-  VAMP["Vampire Blood Sharing"]:::xs
+  VAMP["Vampire Blood Sharing"]:::sm
   class VAMP example
   GSCOND(["conditions"]):::desc
-  SMALLN["N ↓"]:::xs
-  ISO["Isolated"]:::xs
-  EXTRATE["Extinction rate ↑"]:::xs
+  SMALLN["N ↓"]:::sm
+  ISO["Isolated"]:::sm
+  EXTRATE["Extinction rate ↑"]:::sm
   GSEX(["ex."]):::desc
   class GSEX example
-  AMOEBA["Social Amoebas"]:::xs
+  AMOEBA["Social Amoebas"]:::sm
   class AMOEBA example
   KSEQ(["equation"]):::desc
-  HAM["Hamilton's Rule<br><span class='eq'>rB − C #gt; 0</span>"]:::xs
+  HAM["Hamilton's Rule<br><span class='eq'>rB − C #gt; 0</span>"]:::sm
   ALTTYPE(["types"]):::desc
-  COND["Conditional"]:::sm
-  FIX["Fixed"]:::sm
+  COND["Conditional"]:::md
+  FIX["Fixed"]:::md
   CONDMECH(["mechanisms"]):::desc
-  GB["Green Beard Effect<br><span class='cap'>Gene-Level</span>"]:::xs
-  ARMPIT["Armpit Effect<br><span class='cap'>Genome-Level</span>"]:::xs
-  NEST["Nest Association"]:::xs
+  GB["Green Beard Effect<br><span class='cap'>Gene-Level</span>"]:::sm
+  ARMPIT["Armpit Effect<br><span class='cap'>Genome-Level</span>"]:::sm
+  NEST["Nest Association"]:::sm
   FIXMECH(["mechanisms"]):::desc
-  EUSOC["Eusociality"]:::xs
+  EUSOC["Eusociality"]:::sm
   EUREQ(["requirements"]):::desc
   BROOD["Cooperative Brood Care"]:::xs
   OVERLAP["Overlapping Generations"]:::xs

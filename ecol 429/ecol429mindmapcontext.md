@@ -4,9 +4,10 @@
 - Made for mermaid.live: paste the code block from the first `---` to the end
 - Config `flowchart.minNodeWidth: 0` so boxes fit their text (Mermaid otherwise widens every node to 120px); `wrappingWidth: 400` so bold labels stay on one line
 - Font size classes, added to the end of a node (e.g. `X["Text"]:::lg`):
-  - `:::title` 44px bold (root only)
-  - `:::xl` x-large, 32px bold
-  - `:::lg` large, 24px
+  - `:::title` 48px bold (root only)
+  - `:::subtitle` 36px bold (main topics)
+  - `:::xl` x-large, 28px bold
+  - `:::lg` large, 22px
   - `:::md` medium, 18px
   - `:::sm` small, 14px
   - `:::xs` x-small, 11px
@@ -18,16 +19,16 @@
 - Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), rounded pill shape, 11px italic (same as x-small), via `X(["text"]):::desc`; text always lowercase; it can branch to several nodes
 - Lines: no line labels; concept → descriptor is a plain line `A --- D` (no arrowhead); descriptor → concept has an arrow `D --> B`
 - Root: Behavioural Ecology, rectangle, `BE["..."]:::title`
-- Main topics (`:::xl`): Game Theory (`GT`), Life History (`LH`), Parasitism (`PARA`)
-- Game Theory → Cooperation (`COOP`), Competition (`COMP`), both `:::lg`
-- Competition → "type" (`COMPTYPE`) → Selfishness (`SELF`), Spite (`SPITE`), both `:::md`
-- Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::md`), Mutualism (`MUT`, `:::md`, non-important)
-- Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`), Reciprocity (`RECIP`), Enforcement (`ENFORCE`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::sm`
-- Reciprocity → "ex." (`RECEX`) → Vampire Blood Sharing (`VAMP`, pink, `:::xs`)
-- Group Selection → "ex." (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::xs`
-- Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::xs`, with equation rB − C > 0 inside)
-- Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::xs`; captions Gene-Level (in GB) and Genome-Level (in ARMPIT)
-- Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::xs`)
+- Main topics (`:::subtitle`): Game Theory (`GT`), Life History (`LH`), Parasitism (`PARA`)
+- Game Theory → Cooperation (`COOP`), Competition (`COMP`), both `:::xl`
+- Competition → "type" (`COMPTYPE`) → Selfishness (`SELF`), Spite (`SPITE`), both `:::lg`
+- Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::lg`), Mutualism (`MUT`, `:::lg`, non-important)
+- Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`), Reciprocity (`RECIP`), Enforcement (`ENFORCE`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
+- Reciprocity → "ex." (`RECEX`) → Vampire Blood Sharing (`VAMP`, pink, `:::sm`)
+- Group Selection → "ex." (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::sm`
+- Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::sm`, with equation rB − C > 0 inside)
+- Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::sm`; captions Gene-Level (in GB) and Genome-Level (in ARMPIT)
+- Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::sm`)
 - Eusociality → "requirements" (`EUREQ`) → Cooperative Brood Care (`BROOD`), Overlapping Generations (`OVERLAP`), Reproductive ↔ Non-reproductive (`REPRO`); Eusociality → "ex." (`EUEX`) → Hymenoptera (`HYMEN`), Termites (`TERM`), pink; all `:::xs`
 - Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "ex." (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase, ↔ = two-way/between (e.g. N ↓, Extinction rate ↑)
