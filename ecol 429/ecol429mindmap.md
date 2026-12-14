@@ -33,6 +33,13 @@ flowchart TD
   MUT["Mutualism"]:::lg
   class MUT minor
 
+  ALTTHEORY(["Theories"]):::desc
+  GS["Group Selection"]:::md
+  KS["Kin Selection"]:::md
+  ALTTYPE(["Types"]):::desc
+  COND["Conditional"]:::md
+  FIX["Fixed"]:::md
+
   BE --> COOP
   BE --> LH
   BE --> PARA
@@ -40,4 +47,11 @@ flowchart TD
   COOP --> COOPTYPE
   COOPTYPE --> ALT
   COOPTYPE --> MUT
+
+  ALT --> ALTTHEORY
+  ALTTHEORY --> GS
+  ALTTHEORY --> KS
+  ALT --> ALTTYPE
+  ALTTYPE --> COND
+  ALTTYPE --> FIX
 ```

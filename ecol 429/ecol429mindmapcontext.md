@@ -17,4 +17,5 @@
 - Root: Behavioural Ecology, rectangle, `BE["..."]:::title`
 - Main topics (`:::xl`): Cooperation (`COOP`), Life History (`LH`), Parasitism (`PARA`)
 - Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::lg`), Mutualism (`MUT`, `:::lg`, non-important)
+- Altruism → "Theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`); Altruism → "Types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
 - To do: subtopics and course content, to be provided
