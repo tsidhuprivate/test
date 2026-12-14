@@ -43,7 +43,7 @@ flowchart TD
   PARA["Parasitism"]:::subtitle
   PARASITES["Parasites"]:::xl
   HOSTS["Hosts"]:::xl
-  SEXDIFF["Sex Differences"]:::lg
+  SEXDIFF(["sex differences"]):::desc
 
   LHTRADE(["trade-offs"]):::desc
   REPROD["Reproduction"]:::xl
@@ -261,7 +261,7 @@ flowchart TD
   ENDOTYPE --> EXTRA
   ENDOTYPE --> INTRA
   HOSTS --- PARADEF
-  HOSTS --> SEXDIFF
+  HOSTS --- SEXDIFF
   PARADEF --> AVOID
   PARADEF --> CAMO
   PARADEF --> DIET

@@ -43,7 +43,7 @@
 - Parasites (left to right) → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); all `:::lg`
 - Direct → "type" (`DIRTYPE`) → Active (`DIRACT`), Passive (`DIRPAS`); Indirect → "type" (`INDTYPE`) → Active (`INDACT`), Passive (`INDPAS`); all `:::md`
 - Transmission examples (pink): Direct Active → Hookworm (`HOOK`), Direct Passive → Giardia (`GIARDIA`), Indirect Active → Trematode (`TREMA`), Indirect Passive → Lungworm (`LUNG`), all `:::sm`; Vector-mediated → Malaria (`MALARIA`, `:::md`)
-- Hosts → "defence" (`PARADEF`), plus Sex Differences (`SEXDIFF`, `:::lg`, connected directly, nothing under it yet)
+- Hosts → "defence" (`PARADEF`), "sex differences" (`SEXDIFF`, descriptor, nothing under it yet)
 - Defence → Parasite Avoidance (`AVOID`, avoiding parasites), Camouflage (`CAMO`), Dietary Preference (`DIET`), Mate Choice (`MATE`), Parasitized Avoidance (`PZAVOID`, avoiding infected individuals), Self-Treatment (`SELFTREAT`), all `:::lg`
 - Defence examples (pink, `:::md`): Parasite Avoidance → Hippo (`HIPPO`); Parasitized Avoidance → Mandrills (`MANDRILL`); Camouflage → Zebra (`ZEBRA`); Self-Treatment → Bumblebees (`BUMBLE`), Capuchins (`CAPUCHIN2`)
 - Endoparasites → "types" (`ENDOTYPE`) → Extracellular (`EXTRA`), Intracellular (`INTRA`), both `:::md`
