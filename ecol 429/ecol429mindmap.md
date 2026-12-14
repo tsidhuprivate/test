@@ -16,6 +16,7 @@ flowchart TD
   classDef lg font-size:24px
   classDef md font-size:18px
   classDef sm font-size:13px
+  classDef minor fill:#f5f5f5,stroke:#757575,color:#424242
   classDef example fill:#ffc0cb,stroke:#000000,color:#000000
 
   BE(("Behavioural Ecology")):::rootfont

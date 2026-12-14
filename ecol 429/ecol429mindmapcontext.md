@@ -9,6 +9,7 @@
   - `:::md` 18px
   - `:::sm` 13px
 - Colours: simple green theme (light green `#e8f5e9` fill, green `#2e7d32` borders/lines, dark green `#1b5e20` text); Example nodes pink (`#ffc0cb`) via `class NODEID example`
+- Non-Important Concepts: placed on the map but not explored further; same style but grey (`#f5f5f5` fill, `#757575` border, `#424242` text) via `class NODEID minor`
 - Labelled line: `A -->|"label text"| B`
 - Root: Behavioural Ecology, `BE((...)):::rootfont`
 - Main topics (`:::lg`): Cooperation (`COOP`), Life History (`LH`), Parasitism (`PARA`)
