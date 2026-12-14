@@ -22,7 +22,7 @@ flowchart TD
   classDef minor fill:#f5f5f5,stroke:#757575,color:#8a8a8a
   classDef desc font-size:11px,font-style:italic
   classDef equation color:#a67c00,font-weight:bold
-  classDef example fill:#ffc0cb,stroke:#000000,color:#000000
+  classDef example fill:#ffe4ec,stroke:#000000,color:#000000
 
   BE["Behavioural Ecology"]:::title
   COOP["Cooperation"]:::xl
@@ -37,7 +37,7 @@ flowchart TD
   ALTTHEORY(["theories"]):::desc
   GS["Group Selection"]:::md
   KS["Kin Selection"]:::md
-  GSEX(["example"]):::desc
+  GSEX(["ex."]):::desc
   AMOEBA["Social Amoebas"]:::sm
   class AMOEBA example
   GSCOND(["conditions"]):::desc
@@ -58,7 +58,7 @@ flowchart TD
   GBSIG["Signal"]:::xs
   GBREC["Recognize"]:::xs
   GBALT["Altruize"]:::xs
-  GBEX(["example"]):::desc
+  GBEX(["ex."]):::desc
   FIREANT["Fire Ants"]:::xs
   class FIREANT example
 
@@ -66,32 +66,32 @@ flowchart TD
   BE --> LH
   BE --> PARA
 
-  COOP --> COOPTYPE
+  COOP --- COOPTYPE
   COOPTYPE --> ALT
   COOPTYPE --> MUT
 
-  ALT --> ALTTHEORY
+  ALT --- ALTTHEORY
   ALTTHEORY --> GS
   ALTTHEORY --> KS
-  GS --> GSEX
+  GS --- GSEX
   GSEX --> AMOEBA
-  GS --> GSCOND
+  GS --- GSCOND
   GSCOND --> SMALLN
   GSCOND --> ISO
   GSCOND --> EXTRATE
-  KS --> KSEQ
+  KS --- KSEQ
   KSEQ --> HAM
   HAM --> HAMEQ
-  ALT --> ALTTYPE
+  ALT --- ALTTYPE
   ALTTYPE --> COND
   ALTTYPE --> FIX
-  COND --> CONDMECH
+  COND --- CONDMECH
   CONDMECH --> GB
   CONDMECH --> ARMPIT
-  GB --> GBFUNC
+  GB --- GBFUNC
   GBFUNC --> GBSIG
   GBFUNC --> GBREC
   GBFUNC --> GBALT
-  GB --> GBEX
+  GB --- GBEX
   GBEX --> FIREANT
 ```
