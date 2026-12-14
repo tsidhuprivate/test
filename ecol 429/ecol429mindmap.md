@@ -41,9 +41,9 @@ flowchart TD
   AMOEBA["Social Amoebas"]:::sm
   class AMOEBA example
   GSCOND(["conditions"]):::desc
-  SMALLN["N ⬇️"]:::sm
+  SMALLN["N ↓"]:::sm
   ISO["Isolated"]:::sm
-  EXTRATE["Extinction rate ⬆️"]:::sm
+  EXTRATE["Extinction rate ↑"]:::sm
   KSEQ(["equation"]):::desc
   HAM["Hamilton's Rule"]:::sm
   HAMEQ["rB − C #gt; 0"]:::sm
