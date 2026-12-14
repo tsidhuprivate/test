@@ -22,7 +22,7 @@
 - Root: Behavioural Ecology, rectangle, `BE["..."]:::title`
 - Main topics (`:::subtitle`): Game Theory (`GT`), Life History (`LH`), Parasitism (`PARA`)
 - Game Theory → Cooperation (`COOP`), Competition (`COMP`), both `:::xl`
-- Competition → "type" (`COMPTYPE`) → Selfishness (`SELF`), Spite (`SPITE`), both `:::lg`
+- Competition → "type" (`COMPTYPE`) → Selfishness (`SELF`), Spite (`SPITE`), both `:::lg`; Spite → "ex." (`SPITEEX`) → Capuchin Monkeys (`CAPUCHIN`, pink, `:::md`)
 - Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::lg`), Mutualism (`MUT`, `:::lg`, non-important)
 - Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`), Reciprocity (`RECIP`), Enforcement (`ENFORCE`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
 - Reciprocity → "ex." (`RECEX`) → Vampire Blood Sharing (`VAMP`, pink, `:::sm`)

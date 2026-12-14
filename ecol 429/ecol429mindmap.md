@@ -35,6 +35,10 @@ flowchart TD
   COMPTYPE(["type"]):::desc
   SELF["Selfishness"]:::lg
   SPITE["Spite"]:::lg
+  SPITEEX(["ex."]):::desc
+  class SPITEEX example
+  CAPUCHIN["Capuchin Monkeys"]:::md
+  class CAPUCHIN example
   LH["Life History"]:::subtitle
   PARA["Parasitism"]:::subtitle
 
@@ -166,6 +170,8 @@ flowchart TD
   COMP --- COMPTYPE
   COMPTYPE --> SELF
   COMPTYPE --> SPITE
+  SPITE --- SPITEEX
+  SPITEEX --> CAPUCHIN
 
   COOP --- COOPTYPE
   COOPTYPE --> ALT
