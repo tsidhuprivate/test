@@ -18,8 +18,8 @@
 - Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), rounded pill shape, 11px italic (same as x-small), via `X(["text"]):::desc`; text always lowercase; it can branch to several nodes
 - Lines: no line labels; concept → descriptor is a plain line `A --- D` (no arrowhead); descriptor → concept has an arrow `D --> B`
 - Root: Behavioural Ecology, rectangle, `BE["..."]:::title`
-- Main topics (`:::xl`): Cooperation (`COOP`), Life History (`LH`), Parasitism (`PARA`)
-- Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::lg`), Mutualism (`MUT`, `:::lg`, non-important)
+- Main topics (`:::xl`): Game Theory (`COOP`, formerly Cooperation), Life History (`LH`), Parasitism (`PARA`)
+- Game Theory → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::lg`), Mutualism (`MUT`, `:::lg`, non-important)
 - Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`), Reciprocity (`RECIP`), Enforcement (`ENFORCE`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
 - Reciprocity → "ex." (`RECEX`) → Vampire Blood Sharing (`VAMP`, pink, `:::sm`)
 - Group Selection → "ex." (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::sm`

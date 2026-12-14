@@ -28,7 +28,7 @@ flowchart TD
   classDef example fill:#ffe4ec,stroke:#000000,color:#000000,font-weight:normal
 
   BE["Behavioural Ecology"]:::title
-  COOP["Cooperation"]:::xl
+  COOP["Game Theory"]:::xl
   LH["Life History"]:::xl
   PARA["Parasitism"]:::xl
 
