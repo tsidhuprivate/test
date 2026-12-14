@@ -72,6 +72,9 @@ flowchart TD
   REPRODTYPE(["types"]):::desc
   LACK["Lack's Clutch Size"]:::lg
   FREQ["Frequency"]:::lg
+  FREQTYPE(["types"]):::desc
+  SEMEL["Semelparity"]:::md
+  ITERO["Iteroparity"]:::md
   MATURTYPE(["types"]):::desc
   PRIMI["Primiparity"]:::lg
   PRIMIGRAPH(["graph"]):::desc
@@ -184,6 +187,9 @@ flowchart TD
   REPROD --- REPRODTYPE
   REPRODTYPE --> LACK
   REPRODTYPE --> FREQ
+  FREQ --- FREQTYPE
+  FREQTYPE --> SEMEL
+  FREQTYPE --> ITERO
   MATUR --- MATURTYPE
   MATURTYPE --> PRIMI
   PRIMI --- PRIMIGRAPH
