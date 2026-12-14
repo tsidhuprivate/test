@@ -94,6 +94,17 @@ flowchart TD
   INDTYPE(["type"]):::desc
   INDACT["Active"]:::lg
   INDPAS["Passive"]:::lg
+  DIRACTEX(["ex."]):::desc
+  HOOK["Hookworm"]:::md
+  DIRPASEX(["ex."]):::desc
+  GIARDIA["Giardia"]:::md
+  INDACTEX(["ex."]):::desc
+  TREMA["Trematode"]:::md
+  INDPASEX(["ex."]):::desc
+  LUNG["Lungworm"]:::md
+  VECEX(["ex."]):::desc
+  MALARIA["Malaria"]:::lg
+  class DIRACTEX,HOOK,DIRPASEX,GIARDIA,INDACTEX,TREMA,INDPASEX,LUNG,VECEX,MALARIA example
   PARASIZE(["size"]):::desc
   MICRO["Micro"]:::xl
   MACRO["Macro"]:::xl
@@ -207,6 +218,16 @@ flowchart TD
   INDIRECT --- INDTYPE
   INDTYPE --> INDACT
   INDTYPE --> INDPAS
+  DIRACT --- DIRACTEX
+  DIRACTEX --> HOOK
+  DIRPAS --- DIRPASEX
+  DIRPASEX --> GIARDIA
+  INDACT --- INDACTEX
+  INDACTEX --> TREMA
+  INDPAS --- INDPASEX
+  INDPASEX --> LUNG
+  VECTOR --- VECEX
+  VECEX --> MALARIA
   PARA --- PARASIZE
   PARASIZE --> MICRO
   PARASIZE --> MACRO

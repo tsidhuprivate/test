@@ -41,6 +41,7 @@
 - Maturation → "types" (`MATURTYPE`) → Primiparity (`PRIMI`, `:::lg`) → "graph" (`PRIMIGRAPH`) → Survivorship Curve (`SURV`, `:::md`); Primiparity → "ex." (`PRIMIEX`) → Red Deer (`REDDEER`, pink, `:::md`)
 - Parasitism (left to right) → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); all `:::xl`
 - Direct → "type" (`DIRTYPE`) → Active (`DIRACT`), Passive (`DIRPAS`); Indirect → "type" (`INDTYPE`) → Active (`INDACT`), Passive (`INDPAS`); all `:::lg`
+- Transmission examples (pink): Direct Active → Hookworm (`HOOK`), Direct Passive → Giardia (`GIARDIA`), Indirect Active → Trematode (`TREMA`), Indirect Passive → Lungworm (`LUNG`), all `:::md`; Vector-mediated → Malaria (`MALARIA`, `:::lg`)
 - Endoparasites → "types" (`ENDOTYPE`) → Extracellular (`EXTRA`), Intracellular (`INTRA`), both `:::lg`
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase, ↔ = two-way/between (e.g. N ↓, Extinction rate ↑)
 - To do: subtopics and course content, to be provided
