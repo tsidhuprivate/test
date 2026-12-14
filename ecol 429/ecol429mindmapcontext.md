@@ -25,6 +25,7 @@
 - Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::sm`, with equation rB − C > 0 inside)
 - Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::sm`; captions Gene-Level (in GB) and Genome-Level (in ARMPIT)
 - Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::sm`)
+- Eusociality → "requirements" (`EUREQ`) → Cooperative Brood Care (`BROOD`), Overlapping Generations (`OVERLAP`), Reproductive ↔ Non-reproductive (`REPRO`); Eusociality → "ex." (`EUEX`) → Hymenoptera (`HYMEN`), Termites (`TERM`), pink; all `:::xs`
 - Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "ex." (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
-- Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase (e.g. N ↓, Extinction rate ↑)
+- Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase, ↔ = two-way/between (e.g. N ↓, Extinction rate ↑)
 - To do: subtopics and course content, to be provided

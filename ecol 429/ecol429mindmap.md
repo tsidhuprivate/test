@@ -59,6 +59,15 @@ flowchart TD
   NEST["Nest Association"]:::sm
   FIXMECH(["mechanisms"]):::desc
   EUSOC["Eusociality"]:::sm
+  EUREQ(["requirements"]):::desc
+  BROOD["Cooperative Brood Care"]:::xs
+  OVERLAP["Overlapping Generations"]:::xs
+  REPRO["Reproductive ↔ Non-reproductive"]:::xs
+  EUEX(["ex."]):::desc
+  class EUEX example
+  HYMEN["Hymenoptera"]:::xs
+  TERM["Termites"]:::xs
+  class HYMEN,TERM example
   GBFUNC(["functions"]):::desc
   GBSIG["Signal"]:::xs
   GBREC["Recognize"]:::xs
@@ -96,6 +105,13 @@ flowchart TD
   CONDMECH --> NEST
   FIX --- FIXMECH
   FIXMECH --> EUSOC
+  EUSOC --- EUREQ
+  EUREQ --> BROOD
+  EUREQ --> OVERLAP
+  EUREQ --> REPRO
+  EUSOC --- EUEX
+  EUEX --> HYMEN
+  EUEX --> TERM
   GB --- GBFUNC
   GBFUNC --> GBSIG
   GBFUNC --> GBREC
