@@ -4,9 +4,7 @@ config:
   theme: base
   flowchart:
     minNodeWidth: 0
-  themeCSS: |
-    .caption foreignObject { overflow: visible; }
-    .caption .nodeLabel { position: relative; top: -18px; }
+    wrappingWidth: 400
   themeVariables:
     primaryColor: "#e8f5e9"
     primaryTextColor: "#1b5e20"
@@ -18,14 +16,14 @@ config:
 flowchart TD
   classDef title font-size:44px,font-weight:bold
   classDef xl font-size:32px,font-weight:bold
-  classDef lg font-size:24px
-  classDef md font-size:18px
-  classDef sm font-size:14px
-  classDef xs font-size:11px
+  classDef lg font-size:24px,font-weight:bold
+  classDef md font-size:18px,font-weight:bold
+  classDef sm font-size:14px,font-weight:bold
+  classDef xs font-size:11px,font-weight:bold
   classDef minor fill:#f5f5f5,stroke:#757575,color:#8a8a8a
   classDef desc font-size:11px,font-style:italic
   classDef equation color:#a67c00,font-weight:bold
-  classDef caption fill:none,stroke:none,font-size:14px,color:#f0f0f0
+  classDef caption font-size:14px,font-weight:normal
   classDef example fill:#ffe4ec,stroke:#000000,color:#000000
 
   BE["Behavioural Ecology"]:::title
@@ -58,8 +56,8 @@ flowchart TD
   CONDMECH(["mechanisms"]):::desc
   GB["Green Beard Effect"]:::sm
   ARMPIT["Armpit Effect"]:::sm
-  GBCAP@{ shape: text, label: "Gene-Level" }
-  ARMCAP@{ shape: text, label: "Genome-Level" }
+  GBCAP["Gene-Level"]
+  ARMCAP["Genome-Level"]
   class GBCAP,ARMCAP caption
   GBFUNC(["functions"]):::desc
   GBSIG["Signal"]:::xs
