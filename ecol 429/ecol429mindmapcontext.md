@@ -23,7 +23,8 @@
 - Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
 - Group Selection → "ex." (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::sm`
 - Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::sm`) → equation rB − C > 0 (`HAMEQ`, `:::sm`)
-- Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), both `:::sm`; captions Gene-Level (`GBCAP`) and Genome-Level (`ARMCAP`)
+- Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::sm`; captions Gene-Level (`GBCAP`) and Genome-Level (`ARMCAP`)
+- Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::sm`)
 - Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "ex." (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase (e.g. N ↓, Extinction rate ↑)
 - To do: subtopics and course content, to be provided

@@ -56,6 +56,9 @@ flowchart TD
   CONDMECH(["mechanisms"]):::desc
   GB["Green Beard Effect"]:::sm
   ARMPIT["Armpit Effect"]:::sm
+  NEST["Nest Association"]:::sm
+  FIXMECH(["mechanisms"]):::desc
+  EUSOC["Eusociality"]:::sm
   GBCAP["Gene-Level"]
   ARMCAP["Genome-Level"]
   class GBCAP,ARMCAP caption
@@ -93,6 +96,9 @@ flowchart TD
   COND --- CONDMECH
   CONDMECH --> GB
   CONDMECH --> ARMPIT
+  CONDMECH --> NEST
+  FIX --- FIXMECH
+  FIXMECH --> EUSOC
   GB ~~~ GBCAP
   ARMPIT ~~~ ARMCAP
   GBCAP --- GBFUNC
