@@ -12,7 +12,7 @@
   - `:::xs` x-small, 11px
 - Colours: simple green theme (light green `#e8f5e9` fill, green `#2e7d32` borders/lines, dark green `#1b5e20` text); Example nodes pink (`#ffc0cb`) via `class NODEID example`
 - Non-Important Concepts: placed on the map but not explored further; same style but grey (`#f5f5f5` fill, `#757575` border, `#8a8a8a` lighter grey text) via `class NODEID minor`
-- Equation nodes: the equation itself, yellow bold text (`#ffd600`) on dark green (`#1b5e20`) so it is readable, via `class NODEID equation`; connect directly to the node naming the equation, no descriptor in between; write `>` as `#gt;` and `<` as `#lt;`
+- Equation nodes: the equation itself, dark yellow/gold bold text (`#a67c00`), normal light green box, via `class NODEID equation`; connect directly to the node naming the equation, no descriptor in between; write `>` as `#gt;` and `<` as `#lt;`
 - Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), rounded pill shape, 11px italic (same as x-small), via `X(["text"]):::desc`; text always lowercase; it can branch to several nodes
 - Lines: plain `A --> B`, no line labels
 - Root: Behavioural Ecology, rectangle, `BE["..."]:::title`

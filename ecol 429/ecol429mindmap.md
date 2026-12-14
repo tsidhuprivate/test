@@ -21,7 +21,7 @@ flowchart TD
   classDef xs font-size:11px
   classDef minor fill:#f5f5f5,stroke:#757575,color:#8a8a8a
   classDef desc font-size:11px,font-style:italic
-  classDef equation fill:#1b5e20,stroke:#1b5e20,color:#ffd600,font-weight:bold
+  classDef equation color:#a67c00,font-weight:bold
   classDef example fill:#ffc0cb,stroke:#000000,color:#000000
 
   BE["Behavioural Ecology"]:::title
