@@ -34,5 +34,7 @@
 - Life History → "trade-offs" (`LHTRADE`) → Reproduction (`REPROD`), Growth (`GROWTH`), Maturation (`MATUR`), Dispersal (`DISP`), Longevity (`LONGEV`), all `:::xl`
 - Reproduction → "types" (`REPRODTYPE`) → Lack's Clutch Size (`LACK`, `:::lg`)
 - Maturation → "types" (`MATURTYPE`) → Primiparity (`PRIMI`, `:::lg`) → "graph" (`PRIMIGRAPH`) → Survivorship Curve (`SURV`, `:::md`)
+- Parasitism → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); all `:::xl`
+- Endoparasites → "types" (`ENDOTYPE`) → Extracellular (`EXTRA`), Intracellular (`INTRA`), both `:::lg`
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase, ↔ = two-way/between (e.g. N ↓, Extinction rate ↑)
 - To do: subtopics and course content, to be provided

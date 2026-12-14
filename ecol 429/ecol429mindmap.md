@@ -51,6 +51,21 @@ flowchart TD
   PRIMIGRAPH(["graph"]):::desc
   SURV["Survivorship Curve"]:::md
 
+  PARASIZE(["size"]):::desc
+  MICRO["Micro"]:::xl
+  MACRO["Macro"]:::xl
+  PARAINV(["invasiveness"]):::desc
+  ECTO["Ectoparasites"]:::xl
+  MESO["Mesoparasites"]:::xl
+  ENDO["Endoparasites"]:::xl
+  ENDOTYPE(["types"]):::desc
+  EXTRA["Extracellular"]:::lg
+  INTRA["Intracellular"]:::lg
+  PARATRANS(["transmission"]):::desc
+  DIRECT["Direct"]:::xl
+  INDIRECT["Indirect"]:::xl
+  VECTOR["Vector-mediated"]:::xl
+
   COOPTYPE(["type"]):::desc
   ALT["Altruism"]:::lg
   MUT["Mutualism"]:::lg
@@ -118,6 +133,21 @@ flowchart TD
   MATURTYPE --> PRIMI
   PRIMI --- PRIMIGRAPH
   PRIMIGRAPH --> SURV
+
+  PARA --- PARASIZE
+  PARASIZE --> MICRO
+  PARASIZE --> MACRO
+  PARA --- PARAINV
+  PARAINV --> ECTO
+  PARAINV --> MESO
+  PARAINV --> ENDO
+  ENDO --- ENDOTYPE
+  ENDOTYPE --> EXTRA
+  ENDOTYPE --> INTRA
+  PARA --- PARATRANS
+  PARATRANS --> DIRECT
+  PARATRANS --> INDIRECT
+  PARATRANS --> VECTOR
 
   GT --> COOP
   GT --> COMP
