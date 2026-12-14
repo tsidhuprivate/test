@@ -16,6 +16,7 @@
 - Equations: shown inside the node that names them, as a second line below the name, same size and weight as the name, gold text (`#a67c00`, `.eq` rule in themeCSS): `X["Name<br><span class='eq'>equation</span>"]:::size`; write `>` as `#gt;` and `<` as `#lt;`
 - Captions: a short note shown inside its concept's box as a second line below the name, x-small (11px), not bold (styled by the `.cap` rule in themeCSS): `X["Name<br><span class='cap'>caption</span>"]:::size`; descriptors connect from the concept as usual
 - Bold: all concept node text is bold (built into the size classes); caption and descriptor text is not
+- Left-to-right order of siblings follows the order their nodes and edges are declared
 - Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), rounded pill shape, 11px italic (same as x-small), via `X(["text"]):::desc`; text always lowercase; it can branch to several nodes
 - Lines: no line labels; concept → descriptor is a plain line `A --- D` (no arrowhead); descriptor → concept has an arrow `D --> B`
 - Root: Behavioural Ecology, rectangle, `BE["..."]:::title`
@@ -34,7 +35,8 @@
 - Life History → "trade-offs" (`LHTRADE`) → Reproduction (`REPROD`), Growth (`GROWTH`), Maturation (`MATUR`), Dispersal (`DISP`), Longevity (`LONGEV`), all `:::xl`
 - Reproduction → "types" (`REPRODTYPE`) → Lack's Clutch Size (`LACK`, `:::lg`)
 - Maturation → "types" (`MATURTYPE`) → Primiparity (`PRIMI`, `:::lg`) → "graph" (`PRIMIGRAPH`) → Survivorship Curve (`SURV`, `:::md`)
-- Parasitism → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); all `:::xl`
+- Parasitism (left to right) → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); all `:::xl`
+- Direct → "type" (`DIRTYPE`) → Active (`DIRACT`), Passive (`DIRPAS`); Indirect → "type" (`INDTYPE`) → Active (`INDACT`), Passive (`INDPAS`); all `:::lg`
 - Endoparasites → "types" (`ENDOTYPE`) → Extracellular (`EXTRA`), Intracellular (`INTRA`), both `:::lg`
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase, ↔ = two-way/between (e.g. N ↓, Extinction rate ↑)
 - To do: subtopics and course content, to be provided

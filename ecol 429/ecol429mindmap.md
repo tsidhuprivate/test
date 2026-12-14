@@ -51,6 +51,16 @@ flowchart TD
   PRIMIGRAPH(["graph"]):::desc
   SURV["Survivorship Curve"]:::md
 
+  PARATRANS(["transmission"]):::desc
+  DIRECT["Direct"]:::xl
+  INDIRECT["Indirect"]:::xl
+  VECTOR["Vector-mediated"]:::xl
+  DIRTYPE(["type"]):::desc
+  DIRACT["Active"]:::lg
+  DIRPAS["Passive"]:::lg
+  INDTYPE(["type"]):::desc
+  INDACT["Active"]:::lg
+  INDPAS["Passive"]:::lg
   PARASIZE(["size"]):::desc
   MICRO["Micro"]:::xl
   MACRO["Macro"]:::xl
@@ -61,10 +71,6 @@ flowchart TD
   ENDOTYPE(["types"]):::desc
   EXTRA["Extracellular"]:::lg
   INTRA["Intracellular"]:::lg
-  PARATRANS(["transmission"]):::desc
-  DIRECT["Direct"]:::xl
-  INDIRECT["Indirect"]:::xl
-  VECTOR["Vector-mediated"]:::xl
 
   COOPTYPE(["type"]):::desc
   ALT["Altruism"]:::lg
@@ -134,6 +140,16 @@ flowchart TD
   PRIMI --- PRIMIGRAPH
   PRIMIGRAPH --> SURV
 
+  PARA --- PARATRANS
+  PARATRANS --> DIRECT
+  PARATRANS --> INDIRECT
+  PARATRANS --> VECTOR
+  DIRECT --- DIRTYPE
+  DIRTYPE --> DIRACT
+  DIRTYPE --> DIRPAS
+  INDIRECT --- INDTYPE
+  INDTYPE --> INDACT
+  INDTYPE --> INDPAS
   PARA --- PARASIZE
   PARASIZE --> MICRO
   PARASIZE --> MACRO
@@ -144,10 +160,6 @@ flowchart TD
   ENDO --- ENDOTYPE
   ENDOTYPE --> EXTRA
   ENDOTYPE --> INTRA
-  PARA --- PARATRANS
-  PARATRANS --> DIRECT
-  PARATRANS --> INDIRECT
-  PARATRANS --> VECTOR
 
   GT --> COOP
   GT --> COMP
