@@ -3,10 +3,10 @@
 config:
   theme: base
   themeVariables:
-    primaryColor: "#ffffff"
-    primaryTextColor: "#000000"
-    primaryBorderColor: "#000000"
-    lineColor: "#000000"
+    primaryColor: "#e8f5e9"
+    primaryTextColor: "#1b5e20"
+    primaryBorderColor: "#2e7d32"
+    lineColor: "#2e7d32"
     edgeLabelBackground: "#ffffff"
     background: "#ffffff"
 ---
