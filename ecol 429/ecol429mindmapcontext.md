@@ -39,11 +39,13 @@
 - Antagonistic Pleiotropy → "ex." (`ANTAGEX`) → Huntington's Disease (`HUNT`), Prostate Cancer (`PROSTATE`); Disposable Soma → "ex." (`SOMAEX`) → Red Deer (`SOMADEER`); all pink, `:::sm`
 - Reproduction → "types" (`REPRODTYPE`) → Lack's Clutch Size (`LACK`), Frequency (`FREQ`), both `:::lg`; Frequency → "types" (`FREQTYPE`) → Semelparity (`SEMEL`), Iteroparity (`ITERO`), both `:::md`
 - Maturation → "types" (`MATURTYPE`) → Primiparity (`PRIMI`, `:::lg`) → "graph" (`PRIMIGRAPH`) → Survivorship Curve (`SURV`, `:::md`); Primiparity → "ex." (`PRIMIEX`) → Red Deer (`REDDEER`, pink, `:::md`)
-- Parasitism (left to right) → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); all `:::xl`
-- Direct → "type" (`DIRTYPE`) → Active (`DIRACT`), Passive (`DIRPAS`); Indirect → "type" (`INDTYPE`) → Active (`INDACT`), Passive (`INDPAS`); all `:::lg`
-- Transmission examples (pink): Direct Active → Hookworm (`HOOK`), Direct Passive → Giardia (`GIARDIA`), Indirect Active → Trematode (`TREMA`), Indirect Passive → Lungworm (`LUNG`), all `:::md`; Vector-mediated → Malaria (`MALARIA`, `:::lg`)
-- Parasitism → "defence" (`PARADEF`, rightmost) → Parasite Avoidance (`AVOID`, avoiding parasites), Camouflage (`CAMO`), Dietary Preference (`DIET`), Mate Choice (`MATE`), Parasitized Avoidance (`PZAVOID`, avoiding infected individuals), Self-Treatment (`SELFTREAT`), all `:::xl`
-- Defence examples (pink, `:::lg`): Parasite Avoidance → Hippo (`HIPPO`); Parasitized Avoidance → Mandrills (`MANDRILL`); Camouflage → Zebra (`ZEBRA`); Self-Treatment → Bumblebees (`BUMBLE`), Capuchins (`CAPUCHIN2`)
-- Endoparasites → "types" (`ENDOTYPE`) → Extracellular (`EXTRA`), Intracellular (`INTRA`), both `:::lg`
+- Parasitism → Parasites (`PARASITES`), Hosts (`HOSTS`), both `:::xl`
+- Parasites (left to right) → "transmission" (`PARATRANS`) → Direct (`DIRECT`), Indirect (`INDIRECT`), Vector-mediated (`VECTOR`); → "size" (`PARASIZE`) → Micro (`MICRO`), Macro (`MACRO`); → "invasiveness" (`PARAINV`) → Ectoparasites (`ECTO`), Mesoparasites (`MESO`), Endoparasites (`ENDO`); all `:::lg`
+- Direct → "type" (`DIRTYPE`) → Active (`DIRACT`), Passive (`DIRPAS`); Indirect → "type" (`INDTYPE`) → Active (`INDACT`), Passive (`INDPAS`); all `:::md`
+- Transmission examples (pink): Direct Active → Hookworm (`HOOK`), Direct Passive → Giardia (`GIARDIA`), Indirect Active → Trematode (`TREMA`), Indirect Passive → Lungworm (`LUNG`), all `:::sm`; Vector-mediated → Malaria (`MALARIA`, `:::md`)
+- Hosts → "defence" (`PARADEF`), plus Sex Differences (`SEXDIFF`, `:::lg`, connected directly, nothing under it yet)
+- Defence → Parasite Avoidance (`AVOID`, avoiding parasites), Camouflage (`CAMO`), Dietary Preference (`DIET`), Mate Choice (`MATE`), Parasitized Avoidance (`PZAVOID`, avoiding infected individuals), Self-Treatment (`SELFTREAT`), all `:::lg`
+- Defence examples (pink, `:::md`): Parasite Avoidance → Hippo (`HIPPO`); Parasitized Avoidance → Mandrills (`MANDRILL`); Camouflage → Zebra (`ZEBRA`); Self-Treatment → Bumblebees (`BUMBLE`), Capuchins (`CAPUCHIN2`)
+- Endoparasites → "types" (`ENDOTYPE`) → Extracellular (`EXTRA`), Intracellular (`INTRA`), both `:::md`
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase, ↔ = two-way/between (e.g. N ↓, Extinction rate ↑)
 - To do: subtopics and course content, to be provided

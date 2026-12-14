@@ -41,6 +41,9 @@ flowchart TD
   class CAPUCHIN example
   LH["Life History"]:::subtitle
   PARA["Parasitism"]:::subtitle
+  PARASITES["Parasites"]:::xl
+  HOSTS["Hosts"]:::xl
+  SEXDIFF["Sex Differences"]:::lg
 
   LHTRADE(["trade-offs"]):::desc
   REPROD["Reproduction"]:::xl
@@ -85,52 +88,52 @@ flowchart TD
   class REDDEER example
 
   PARATRANS(["transmission"]):::desc
-  DIRECT["Direct"]:::xl
-  INDIRECT["Indirect"]:::xl
-  VECTOR["Vector-mediated"]:::xl
+  DIRECT["Direct"]:::lg
+  INDIRECT["Indirect"]:::lg
+  VECTOR["Vector-mediated"]:::lg
   DIRTYPE(["type"]):::desc
-  DIRACT["Active"]:::lg
-  DIRPAS["Passive"]:::lg
+  DIRACT["Active"]:::md
+  DIRPAS["Passive"]:::md
   INDTYPE(["type"]):::desc
-  INDACT["Active"]:::lg
-  INDPAS["Passive"]:::lg
+  INDACT["Active"]:::md
+  INDPAS["Passive"]:::md
   DIRACTEX(["ex."]):::desc
-  HOOK["Hookworm"]:::md
+  HOOK["Hookworm"]:::sm
   DIRPASEX(["ex."]):::desc
-  GIARDIA["Giardia"]:::md
+  GIARDIA["Giardia"]:::sm
   INDACTEX(["ex."]):::desc
-  TREMA["Trematode"]:::md
+  TREMA["Trematode"]:::sm
   INDPASEX(["ex."]):::desc
-  LUNG["Lungworm"]:::md
+  LUNG["Lungworm"]:::sm
   VECEX(["ex."]):::desc
-  MALARIA["Malaria"]:::lg
+  MALARIA["Malaria"]:::md
   class DIRACTEX,HOOK,DIRPASEX,GIARDIA,INDACTEX,TREMA,INDPASEX,LUNG,VECEX,MALARIA example
   PARASIZE(["size"]):::desc
-  MICRO["Micro"]:::xl
-  MACRO["Macro"]:::xl
+  MICRO["Micro"]:::lg
+  MACRO["Macro"]:::lg
   PARAINV(["invasiveness"]):::desc
-  ECTO["Ectoparasites"]:::xl
-  MESO["Mesoparasites"]:::xl
-  ENDO["Endoparasites"]:::xl
+  ECTO["Ectoparasites"]:::lg
+  MESO["Mesoparasites"]:::lg
+  ENDO["Endoparasites"]:::lg
   ENDOTYPE(["types"]):::desc
-  EXTRA["Extracellular"]:::lg
-  INTRA["Intracellular"]:::lg
+  EXTRA["Extracellular"]:::md
+  INTRA["Intracellular"]:::md
   PARADEF(["defence"]):::desc
-  AVOID["Parasite Avoidance"]:::xl
-  CAMO["Camouflage"]:::xl
-  DIET["Dietary Preference"]:::xl
-  MATE["Mate Choice"]:::xl
-  PZAVOID["Parasitized Avoidance"]:::xl
-  SELFTREAT["Self-Treatment"]:::xl
+  AVOID["Parasite Avoidance"]:::lg
+  CAMO["Camouflage"]:::lg
+  DIET["Dietary Preference"]:::lg
+  MATE["Mate Choice"]:::lg
+  PZAVOID["Parasitized Avoidance"]:::lg
+  SELFTREAT["Self-Treatment"]:::lg
   AVOIDEX(["ex."]):::desc
-  HIPPO["Hippo"]:::lg
+  HIPPO["Hippo"]:::md
   CAMOEX(["ex."]):::desc
-  ZEBRA["Zebra"]:::lg
+  ZEBRA["Zebra"]:::md
   PZAVOIDEX(["ex."]):::desc
-  MANDRILL["Mandrills"]:::lg
+  MANDRILL["Mandrills"]:::md
   SELFTREATEX(["ex."]):::desc
-  BUMBLE["Bumblebees"]:::lg
-  CAPUCHIN2["Capuchins"]:::lg
+  BUMBLE["Bumblebees"]:::md
+  CAPUCHIN2["Capuchins"]:::md
   class AVOIDEX,HIPPO,PZAVOIDEX,MANDRILL,CAMOEX,ZEBRA,SELFTREATEX,BUMBLE,CAPUCHIN2 example
 
   COOPTYPE(["type"]):::desc
@@ -187,6 +190,8 @@ flowchart TD
   BE --> GT
   BE --> LH
   BE --> PARA
+  PARA --> PARASITES
+  PARA --> HOSTS
 
   LH --- LHTRADE
   LHTRADE --> REPROD
@@ -225,7 +230,7 @@ flowchart TD
   PRIMI --- PRIMIEX
   PRIMIEX --> REDDEER
 
-  PARA --- PARATRANS
+  PARASITES --- PARATRANS
   PARATRANS --> DIRECT
   PARATRANS --> INDIRECT
   PARATRANS --> VECTOR
@@ -245,17 +250,18 @@ flowchart TD
   INDPASEX --> LUNG
   VECTOR --- VECEX
   VECEX --> MALARIA
-  PARA --- PARASIZE
+  PARASITES --- PARASIZE
   PARASIZE --> MICRO
   PARASIZE --> MACRO
-  PARA --- PARAINV
+  PARASITES --- PARAINV
   PARAINV --> ECTO
   PARAINV --> MESO
   PARAINV --> ENDO
   ENDO --- ENDOTYPE
   ENDOTYPE --> EXTRA
   ENDOTYPE --> INTRA
-  PARA --- PARADEF
+  HOSTS --- PARADEF
+  HOSTS --> SEXDIFF
   PARADEF --> AVOID
   PARADEF --> CAMO
   PARADEF --> DIET
