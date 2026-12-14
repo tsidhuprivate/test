@@ -24,6 +24,7 @@ flowchart TD
   LH["Life History"]:::lg
   PARA["Parasitism"]:::lg
 
+  COOPTYPE@{ shape: sm-circ }
   ALT["Altruism"]:::md
   MUT["Mutualism"]:::md
   class MUT minor
@@ -32,6 +33,7 @@ flowchart TD
   BE --> LH
   BE --> PARA
 
-  COOP -->|"type"| ALT
-  COOP -->|"type"| MUT
+  COOP ---|"type"| COOPTYPE
+  COOPTYPE --> ALT
+  COOPTYPE --> MUT
 ```
