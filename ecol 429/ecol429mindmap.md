@@ -115,6 +115,21 @@ flowchart TD
   ENDOTYPE(["types"]):::desc
   EXTRA["Extracellular"]:::lg
   INTRA["Intracellular"]:::lg
+  PARADEF(["defence"]):::desc
+  AVOID["Parasite Avoidance"]:::xl
+  CAMO["Camouflage"]:::xl
+  DIET["Dietary Preference"]:::xl
+  MATE["Mate Choice"]:::xl
+  SELFTREAT["Self-Treatment"]:::xl
+  AVOIDEX(["ex."]):::desc
+  HIPPO["Hippo"]:::lg
+  MANDRILL["Mandrills"]:::lg
+  CAMOEX(["ex."]):::desc
+  ZEBRA["Zebra"]:::lg
+  SELFTREATEX(["ex."]):::desc
+  BUMBLE["Bumblebees"]:::lg
+  CAPUCHIN2["Capuchins"]:::lg
+  class AVOIDEX,HIPPO,MANDRILL,CAMOEX,ZEBRA,SELFTREATEX,BUMBLE,CAPUCHIN2 example
 
   COOPTYPE(["type"]):::desc
   ALT["Altruism"]:::lg
@@ -238,6 +253,20 @@ flowchart TD
   ENDO --- ENDOTYPE
   ENDOTYPE --> EXTRA
   ENDOTYPE --> INTRA
+  PARA --- PARADEF
+  PARADEF --> AVOID
+  PARADEF --> CAMO
+  PARADEF --> DIET
+  PARADEF --> MATE
+  PARADEF --> SELFTREAT
+  AVOID --- AVOIDEX
+  AVOIDEX --> HIPPO
+  AVOIDEX --> MANDRILL
+  CAMO --- CAMOEX
+  CAMOEX --> ZEBRA
+  SELFTREAT --- SELFTREATEX
+  SELFTREATEX --> BUMBLE
+  SELFTREATEX --> CAPUCHIN2
 
   GT --> COOP
   GT --> COMP
