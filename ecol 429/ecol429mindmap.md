@@ -44,6 +44,7 @@ flowchart TD
   ISO["Isolated"]:::sm
   EXTRATE["Extinction rate ↑"]:::sm
   GSEX(["ex."]):::desc
+  class GSEX example
   AMOEBA["Social Amoebas"]:::sm
   class AMOEBA example
   KSEQ(["equation"]):::desc
@@ -67,6 +68,7 @@ flowchart TD
   GBREC["Recognize"]:::xs
   GBALT["Altruize"]:::xs
   GBEX(["ex."]):::desc
+  class GBEX example
   FIREANT["Fire Ants"]:::xs
   class FIREANT example
 

@@ -10,7 +10,7 @@
   - `:::md` medium, 18px
   - `:::sm` small, 14px
   - `:::xs` x-small, 11px
-- Colours: simple green theme (light green `#e8f5e9` fill, green `#2e7d32` borders/lines, dark green `#1b5e20` text); Example nodes light pink (`#ffe4ec`) via `class NODEID example`; the descriptor leading to an example is always `ex.`, placed rightmost under its concept (declare its node and edges last); example text is not bold
+- Colours: simple green theme (light green `#e8f5e9` fill, green `#2e7d32` borders/lines, dark green `#1b5e20` text); Example nodes light pink (`#ffe4ec`) via `class NODEID example`; the descriptor leading to an example is always `ex.`, also light pink (`class EXDESC example`), placed rightmost under its concept (declare its node and edges last); example text is not bold
 - Non-Important Concepts: placed on the map but not explored further; same style but grey (`#f5f5f5` fill, `#757575` border, `#8a8a8a` lighter grey text) via `class NODEID minor`
 - Equation nodes: the equation itself, dark yellow/gold bold text (`#a67c00`), normal light green box, via `class NODEID equation`; connect directly to the node naming the equation, no descriptor in between; write `>` as `#gt;` and `<` as `#lt;`
 - Caption nodes: short note on a node; rectangle in the normal green theme; always x-small size (11px, same as `xs`, set by the caption class, so never add a size class to a caption); not bold, not italic; via `X["text"]` plus `class X caption`; sits directly below its node via an invisible line `NODE ~~~ X`; if the node has descriptors, connect them from the caption instead (`X --- DESC`) so they come after it
