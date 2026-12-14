@@ -24,7 +24,7 @@ flowchart TD
   classDef desc font-size:11px,font-style:italic
   classDef equation color:#a67c00,font-weight:bold
   classDef caption font-size:11px,font-weight:normal
-  classDef example fill:#ffe4ec,stroke:#000000,color:#000000
+  classDef example fill:#ffe4ec,stroke:#000000,color:#000000,font-weight:normal
 
   BE["Behavioural Ecology"]:::title
   COOP["Cooperation"]:::xl
@@ -39,13 +39,13 @@ flowchart TD
   ALTTHEORY(["theories"]):::desc
   GS["Group Selection"]:::md
   KS["Kin Selection"]:::md
-  GSEX(["ex."]):::desc
-  AMOEBA["Social Amoebas"]:::sm
-  class AMOEBA example
   GSCOND(["conditions"]):::desc
   SMALLN["N ↓"]:::sm
   ISO["Isolated"]:::sm
   EXTRATE["Extinction rate ↑"]:::sm
+  GSEX(["ex."]):::desc
+  AMOEBA["Social Amoebas"]:::sm
+  class AMOEBA example
   KSEQ(["equation"]):::desc
   HAM["Hamilton's Rule"]:::sm
   HAMEQ["rB − C #gt; 0"]:::sm
@@ -81,12 +81,12 @@ flowchart TD
   ALT --- ALTTHEORY
   ALTTHEORY --> GS
   ALTTHEORY --> KS
-  GS --- GSEX
-  GSEX --> AMOEBA
   GS --- GSCOND
   GSCOND --> SMALLN
   GSCOND --> ISO
   GSCOND --> EXTRATE
+  GS --- GSEX
+  GSEX --> AMOEBA
   KS --- KSEQ
   KSEQ --> HAM
   HAM --> HAMEQ
