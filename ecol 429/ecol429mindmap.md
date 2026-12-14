@@ -43,6 +43,8 @@ flowchart TD
   SMALLN["N ⬇️"]:::sm
   ISO["Isolated"]:::sm
   EXTRATE["Extinction rate ⬆️"]:::sm
+  KSEQ(["equation"]):::desc
+  HAM["Hamilton's Rule"]:::sm
   ALTTYPE(["types"]):::desc
   COND["Conditional"]:::md
   FIX["Fixed"]:::md
@@ -64,6 +66,8 @@ flowchart TD
   GSCOND --> SMALLN
   GSCOND --> ISO
   GSCOND --> EXTRATE
+  KS --> KSEQ
+  KSEQ --> HAM
   ALT --> ALTTYPE
   ALTTYPE --> COND
   ALTTYPE --> FIX
