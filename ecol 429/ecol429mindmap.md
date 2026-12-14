@@ -28,43 +28,48 @@ flowchart TD
   classDef example fill:#ffe4ec,stroke:#000000,color:#000000,font-weight:normal
 
   BE["Behavioural Ecology"]:::title
-  COOP["Cooperation"]:::xl
+  GT["Game Theory"]:::xl
+  COOP["Cooperation"]:::lg
+  COMP["Competition"]:::lg
+  COMPTYPE(["type"]):::desc
+  SELF["Selfishness"]:::md
+  SPITE["Spite"]:::md
   LH["Life History"]:::xl
   PARA["Parasitism"]:::xl
 
   COOPTYPE(["type"]):::desc
-  ALT["Altruism"]:::lg
-  MUT["Mutualism"]:::lg
+  ALT["Altruism"]:::md
+  MUT["Mutualism"]:::md
   class MUT minor
 
   ALTTHEORY(["theories"]):::desc
-  GS["Group Selection"]:::md
-  KS["Kin Selection"]:::md
-  RECIP["Reciprocity"]:::md
-  ENFORCE["Enforcement"]:::md
+  GS["Group Selection"]:::sm
+  KS["Kin Selection"]:::sm
+  RECIP["Reciprocity"]:::sm
+  ENFORCE["Enforcement"]:::sm
   RECEX(["ex."]):::desc
   class RECEX example
-  VAMP["Vampire Blood Sharing"]:::sm
+  VAMP["Vampire Blood Sharing"]:::xs
   class VAMP example
   GSCOND(["conditions"]):::desc
-  SMALLN["N ↓"]:::sm
-  ISO["Isolated"]:::sm
-  EXTRATE["Extinction rate ↑"]:::sm
+  SMALLN["N ↓"]:::xs
+  ISO["Isolated"]:::xs
+  EXTRATE["Extinction rate ↑"]:::xs
   GSEX(["ex."]):::desc
   class GSEX example
-  AMOEBA["Social Amoebas"]:::sm
+  AMOEBA["Social Amoebas"]:::xs
   class AMOEBA example
   KSEQ(["equation"]):::desc
-  HAM["Hamilton's Rule<br><span class='eq'>rB − C #gt; 0</span>"]:::sm
+  HAM["Hamilton's Rule<br><span class='eq'>rB − C #gt; 0</span>"]:::xs
   ALTTYPE(["types"]):::desc
-  COND["Conditional"]:::md
-  FIX["Fixed"]:::md
+  COND["Conditional"]:::sm
+  FIX["Fixed"]:::sm
   CONDMECH(["mechanisms"]):::desc
-  GB["Green Beard Effect<br><span class='cap'>Gene-Level</span>"]:::sm
-  ARMPIT["Armpit Effect<br><span class='cap'>Genome-Level</span>"]:::sm
-  NEST["Nest Association"]:::sm
+  GB["Green Beard Effect<br><span class='cap'>Gene-Level</span>"]:::xs
+  ARMPIT["Armpit Effect<br><span class='cap'>Genome-Level</span>"]:::xs
+  NEST["Nest Association"]:::xs
   FIXMECH(["mechanisms"]):::desc
-  EUSOC["Eusociality"]:::sm
+  EUSOC["Eusociality"]:::xs
   EUREQ(["requirements"]):::desc
   BROOD["Cooperative Brood Care"]:::xs
   OVERLAP["Overlapping Generations"]:::xs
@@ -83,9 +88,15 @@ flowchart TD
   FIREANT["Fire Ants"]:::xs
   class FIREANT example
 
-  BE --> COOP
+  BE --> GT
   BE --> LH
   BE --> PARA
+
+  GT --> COOP
+  GT --> COMP
+  COMP --- COMPTYPE
+  COMPTYPE --> SELF
+  COMPTYPE --> SPITE
 
   COOP --- COOPTYPE
   COOPTYPE --> ALT

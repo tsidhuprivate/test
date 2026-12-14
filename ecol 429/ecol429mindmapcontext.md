@@ -18,14 +18,16 @@
 - Descriptor nodes: replace line labels; a small node between two nodes saying how they relate (e.g. "type"), rounded pill shape, 11px italic (same as x-small), via `X(["text"]):::desc`; text always lowercase; it can branch to several nodes
 - Lines: no line labels; concept → descriptor is a plain line `A --- D` (no arrowhead); descriptor → concept has an arrow `D --> B`
 - Root: Behavioural Ecology, rectangle, `BE["..."]:::title`
-- Main topics (`:::xl`): Cooperation (`COOP`), Life History (`LH`), Parasitism (`PARA`)
-- Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::lg`), Mutualism (`MUT`, `:::lg`, non-important)
-- Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`), Reciprocity (`RECIP`), Enforcement (`ENFORCE`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::md`
-- Reciprocity → "ex." (`RECEX`) → Vampire Blood Sharing (`VAMP`, pink, `:::sm`)
-- Group Selection → "ex." (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::sm`
-- Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::sm`, with equation rB − C > 0 inside)
-- Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::sm`; captions Gene-Level (in GB) and Genome-Level (in ARMPIT)
-- Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::sm`)
+- Main topics (`:::xl`): Game Theory (`GT`), Life History (`LH`), Parasitism (`PARA`)
+- Game Theory → Cooperation (`COOP`), Competition (`COMP`), both `:::lg`
+- Competition → "type" (`COMPTYPE`) → Selfishness (`SELF`), Spite (`SPITE`), both `:::md`
+- Cooperation → "type" descriptor (`COOPTYPE`) → Altruism (`ALT`, `:::md`), Mutualism (`MUT`, `:::md`, non-important)
+- Altruism → "theories" descriptor (`ALTTHEORY`) → Group Selection (`GS`), Kin Selection (`KS`), Reciprocity (`RECIP`), Enforcement (`ENFORCE`); Altruism → "types" descriptor (`ALTTYPE`) → Conditional (`COND`), Fixed (`FIX`); all `:::sm`
+- Reciprocity → "ex." (`RECEX`) → Vampire Blood Sharing (`VAMP`, pink, `:::xs`)
+- Group Selection → "ex." (`GSEX`) → Social Amoebas (`AMOEBA`, pink); Group Selection → "conditions" (`GSCOND`) → N ↓ (small N, `SMALLN`), Isolated (`ISO`), Extinction rate ↑ (`EXTRATE`); all `:::xs`
+- Kin Selection → "equation" (`KSEQ`) → Hamilton's Rule (`HAM`, `:::xs`, with equation rB − C > 0 inside)
+- Conditional → "mechanisms" (`CONDMECH`) → Green Beard Effect (`GB`), Armpit Effect (`ARMPIT`), Nest Association (`NEST`), all `:::xs`; captions Gene-Level (in GB) and Genome-Level (in ARMPIT)
+- Fixed → "mechanisms" (`FIXMECH`) → Eusociality (`EUSOC`, `:::xs`)
 - Eusociality → "requirements" (`EUREQ`) → Cooperative Brood Care (`BROOD`), Overlapping Generations (`OVERLAP`), Reproductive ↔ Non-reproductive (`REPRO`); Eusociality → "ex." (`EUEX`) → Hymenoptera (`HYMEN`), Termites (`TERM`), pink; all `:::xs`
 - Green Beard Effect → "functions" (`GBFUNC`) → Signal (`GBSIG`), Recognize (`GBREC`), Altruize (`GBALT`); Green Beard Effect → "ex." (`GBEX`) → Fire Ants (`FIREANT`, pink); all `:::xs`
 - Arrows in node text (plain text, not emoji): ↓ = small/low/decrease, ↑ = large/high/increase, ↔ = two-way/between (e.g. N ↓, Extinction rate ↑)
