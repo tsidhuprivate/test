@@ -233,11 +233,11 @@ Write setting questions such as "What is X?" or "What happens in X?", where X is
 
 ### Plot
 
-No chapters; the story runs as one continuous piece.
+No chapters; the story runs as one continuous piece. For plot questions, treat each page-length section (about one page of the original) as a chapter.
 
 #### Question guidance (for the LLM)
 
-Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are chapter-like units of events (a scene, section or major event). Base them on the full text in `texts/`.
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are page-length sections: about one page of the original printed story each. Base them on the full text in `texts/`.
 
 ### Themes
 
@@ -320,11 +320,11 @@ Write setting questions such as "What is X?" or "What happens in X?", where X is
 
 ### Plot
 
-No chapters; the story runs as one continuous piece.
+No chapters; the story runs as one continuous piece. For plot questions, treat each page-length section (about one page of the original) as a chapter.
 
 #### Question guidance (for the LLM)
 
-Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are chapter-like units of events (a scene, section or major event). Base them on the full text in `texts/`.
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are page-length sections: about one page of the original printed story each. Base them on the full text in `texts/`.
 
 ### Themes
 
