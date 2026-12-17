@@ -41,6 +41,10 @@
     <option value="speech_sounds.txt" data-q="Speech Sounds">Speech Sounds (Octavia E. Butler)</option>
     <option value="binti_complete_trilogy.txt" data-q="Binti">Binti trilogy (Nnedi Okorafor)</option>
   </select>
+  <select id="provider">
+    <option value="gemini">Gemini</option>
+    <option value="openai">OpenAI</option>
+  </select>
   <input id="model" placeholder="model">
   <button id="quiz" type="button">Ask me a question</button>
   <button id="clear" type="button">Clear chat</button>
@@ -53,14 +57,24 @@
 </form>
 <script src="crypto.js"></script>
 <script>
-  // Encrypted Gemini key. Make it with encrypt.html; only the password can unlock it.
+  // Encrypted API keys. Make them with encrypt.html; only the password can unlock them.
+  const ENCRYPTED_OPENAI_KEY = "t5tGPV2vihMm4YZXLZ+d3YXwBMdnMPr/nq5vwmdmWsmv6Z9f8J4Ii2raTlmLhVB5EEhifsPSNRmNbltD5OgNHKSzEcggjNsBEcRhR6dTzMzsry/o2uk3Ugp3Zhgpe7JOuq9qAoWedF42gZQj78cahoUQtEHU9rUYccU3UcR79yZKWh5OD9QUV3o6rvXohR+QjFkoORxWSOnFtJFExpS3hcYk3OF7ppmchiXCYhtUBeGHneGNN3TWKarNCCa3b5UX5Oh3L3x6yT+61Tudrn3klw==";
   const ENCRYPTED_KEY = "7Jfjd+5l3SMf/1JOIZS1dzBx+cn5l/Y0jwQXnjLfmVmXiu0YxOx7AXmB2z1E2y9HMFqQLdUXKgXXbyyCyMHn9jMkjePU8xFjgCCcx2+mCgoTym9TJYyxTeJR8eZXrd5i+Q==";
 
   const $ = id => document.getElementById(id);
-  const modelEl = $("model"), log = $("log");
+  const modelEl = $("model"), providerEl = $("provider"), log = $("log");
+  const PROVIDERS = {
+    gemini: { name: "Gemini", defaultModel: "gemini-flash-latest" },
+    openai: { name: "OpenAI", defaultModel: "gpt-6-luna" }
+  };
   let apiKey = localStorage.getItem("geminiKey") || "";
-  modelEl.value = localStorage.getItem("geminiModel") || "gemini-flash-latest";
-  modelEl.onchange = () => localStorage.setItem("geminiModel", modelEl.value.trim());
+  let openaiKey = localStorage.getItem("openaiKey") || "";
+  providerEl.value = localStorage.getItem("provider") || "gemini";
+  const modelKey = () => providerEl.value + "Model";
+  function showModel() { modelEl.value = localStorage.getItem(modelKey()) || PROVIDERS[providerEl.value].defaultModel; }
+  showModel();
+  providerEl.onchange = () => { localStorage.setItem("provider", providerEl.value); showModel(); };
+  modelEl.onchange = () => localStorage.setItem(modelKey(), modelEl.value.trim());
 
   function showUnlocked(on) { $("lock").hidden = on; $("bar").hidden = !on; (on ? $("msg") : $("pw")).focus(); }
   showUnlocked(!!apiKey);
@@ -71,6 +85,10 @@
     try {
       apiKey = await decryptSecret(ENCRYPTED_KEY, $("pw").value);
       localStorage.setItem("geminiKey", apiKey);
+      if (ENCRYPTED_OPENAI_KEY) {
+        openaiKey = await decryptSecret(ENCRYPTED_OPENAI_KEY, $("pw").value);
+        localStorage.setItem("openaiKey", openaiKey);
+      }
       $("pw").value = "";
       showUnlocked(true);
     } catch { add("Error", "Wrong password."); }
@@ -78,7 +96,11 @@
   }
   $("unlock").onclick = unlock;
   $("pw").onkeydown = e => { if (e.key === "Enter") unlock(); };
-  $("lockbtn").onclick = () => { apiKey = ""; localStorage.removeItem("geminiKey"); showUnlocked(false); };
+  $("lockbtn").onclick = () => {
+    apiKey = openaiKey = "";
+    localStorage.removeItem("geminiKey"); localStorage.removeItem("openaiKey");
+    showUnlocked(false);
+  };
 
   let history = [];
   let bookText = "", bookName = "";
@@ -181,30 +203,50 @@
     send(text);
   };
 
-  // Returns true if Gemini answered.
+  // history items: { role: "user" | "assistant", text }
+  async function callGemini(model, system) {
+    const res = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+          contents: history.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] }))
+        })
+      }
+    );
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || res.statusText);
+    return (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+  }
+
+  async function callOpenAI(model, system) {
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + openaiKey },
+      body: JSON.stringify({
+        model,
+        messages: [...(system ? [{ role: "system", content: system }] : []), ...history.map(m => ({ role: m.role, content: m.text }))]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || res.statusText);
+    return data.choices?.[0]?.message?.content || "";
+  }
+
+  // Returns true if the model answered.
   async function send(text) {
-    if (!apiKey) { add("Error", "Enter the password and press Unlock first."); return false; }
+    const provider = providerEl.value, info = PROVIDERS[provider];
+    if (!(provider === "openai" ? openaiKey : apiKey)) { showUnlocked(false); add("Error", "Enter the password and press Unlock first."); return false; }
     add("You", text);
-    history.push({ role: "user", parts: [{ text }] });
-    const reply = add("Gemini", "...");
+    history.push({ role: "user", text });
+    const reply = add(info.name, "...");
     try {
-      const model = modelEl.value.trim() || "gemini-flash-latest";
-      const res = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-          body: JSON.stringify(systemPrompt() ? {
-            systemInstruction: { parts: [{ text: systemPrompt() }] },
-            contents: history
-          } : { contents: history })
-        }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || res.statusText);
-      const out = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("") || "(no reply)";
+      const model = modelEl.value.trim() || info.defaultModel;
+      const out = (await (provider === "openai" ? callOpenAI : callGemini)(model, systemPrompt())) || "(no reply)";
       reply.lastChild.textContent = out;
-      history.push({ role: "model", parts: [{ text: out }] });
+      history.push({ role: "assistant", text: out });
       return true;
     } catch (err) {
       history.pop();
