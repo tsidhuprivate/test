@@ -29,8 +29,10 @@
 <header id="bar" hidden>
   <span id="topics">
     <label><input type="checkbox" value="plot"> Plot</label>
+    <label id="chronoLabel" hidden><input type="checkbox" id="chrono"> Chronological</label>
     <label><input type="checkbox" value="themes"> Themes</label>
     <label><input type="checkbox" value="characters"> Characters</label>
+    <label><input type="checkbox" value="symbols"> Symbols</label>
     <label><input type="checkbox" value="other"> Other</label>
   </span>
   <select id="text">
@@ -128,22 +130,29 @@
   textEl.value = localStorage.getItem("geminiText") || "";
   textEl.onchange = loadText;
 
-  const topicBoxes = [...document.querySelectorAll("#topics input")];
+  const topicBoxes = [...document.querySelectorAll("#topics input[value]")];
+  const plotBox = topicBoxes.find(c => c.value === "plot"), chronoEl = $("chrono");
+  chronoEl.checked = localStorage.getItem("geminiChrono") === "1";
+  chronoEl.onchange = () => localStorage.setItem("geminiChrono", chronoEl.checked ? "1" : "");
+  const showChrono = () => { $("chronoLabel").hidden = !plotBox.checked; };
   const savedTopics = (localStorage.getItem("geminiTopics") || "").split(",");
   topicBoxes.forEach(cb => {
     cb.checked = savedTopics.includes(cb.value);
-    cb.onchange = () => localStorage.setItem("geminiTopics", topicBoxes.filter(c => c.checked).map(c => c.value).join(","));
+    cb.onchange = () => { localStorage.setItem("geminiTopics", topicBoxes.filter(c => c.checked).map(c => c.value).join(",")); showChrono(); };
   });
+  showChrono();
   const TOPICS = {
     plot: "the plot: what happens, the order of events, and how the story is structured",
     themes: "the themes: the big ideas, messages and questions the work explores",
     characters: "the characters: who they are, what drives them, how they change and relate to each other",
-    other: "other aspects such as setting, style, narration, symbols and historical context"
+    symbols: "the symbols: important objects, images and motifs, what they stand for, and how their meaning develops",
+    other: "other aspects such as setting, style, narration and historical context"
   };
   function systemPrompt() {
     const parts = [];
     const chosen = topicBoxes.filter(c => c.checked).map(c => TOPICS[c.value]);
     if (chosen.length) parts.push("Focus your answers on " + chosen.join("; and ") + ".");
+    if (plotBox.checked && chronoEl.checked) parts.push("Discuss the plot chronologically: go through events in story order from the beginning to the end, one part at a time, and when asking the user questions, ask about events in that order, picking up where the conversation left off.");
     const g = guideText();
     parts.push("When the user asks you to ask them a question, ask one question at a time, wait for their answer, then give brief feedback before the next question." +
       (g ? " Use this study guide from the user's notes to choose what to ask about:\n\n" + g : ""));
