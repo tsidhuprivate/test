@@ -1,6 +1,6 @@
 # ENGL 393 Questions
 
-> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has five `###` sections: **Plot**, **Themes**, **Characters**, **Symbols** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Characters section, the question list is a template: ask the same questions about every character listed. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
+> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has six `###` sections: **Plot**, **Themes**, **Characters**, **Symbols**, **Setting** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from the lecture notes, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Setting section is a list of its important places, with guidance for setting questions. Under each text's Characters section is a list of character names, one per line in the form `- Name`, and a question template: for the Characters topic, speak as one of those characters and ask the reader questions in the first person. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
 
 ## Frankenstein (Mary Shelley, 1818)
 
@@ -48,6 +48,19 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 
 ### Themes
 
+- The dangers of scientific ambition and the technological exploitation of nature
+- The nature and origin of life (the vitalist debate)
+- Reproduction and playing God
+- Sympathy (intra-personal and inter-personal)
+- Social pressure, conformity and rejection
+- Monstrosity and otherness
+- Language, reading and education
+- Who gets to tell the story (narrative framing and reliability)
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+
 ### Characters
 
 - Victor Frankenstein
@@ -69,17 +82,18 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 - Safie
 - Mr. Kirwin
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
@@ -97,6 +111,22 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 #### Question guidance (for the LLM)
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+
+### Setting
+
+- Walton's ship in the Arctic
+- Archangel and St. Petersburgh
+- Geneva and the family house at Belrive
+- Ingolstadt (the university and Victor's laboratory)
+- The valley of Chamounix, Montanvert and Mont Blanc
+- The De Lacey cottage and the creature's hovel
+- The Orkney Islands (where Victor works on the second creature)
+- Ireland (where Victor is charged with Clerval's murder)
+- Evian (Victor and Elizabeth's wedding night)
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
 
 ### Other
 
@@ -124,6 +154,17 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 
 ### Themes
 
+- Evolution and degeneration
+- The myth of progress and unfounded optimism
+- Class division (capital and labour, the Eloi and the Morlocks)
+- Human extinction and the end of the world
+- Science as a method of discovery (hypothesis and inductive reading)
+- Natural man versus artificial man (the role of education)
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+
 ### Characters
 
 - The Time Traveller
@@ -140,17 +181,18 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 - The Eloi
 - The Morlocks
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
@@ -169,6 +211,20 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
 
+### Setting
+
+- The Time Traveller's house and laboratory in Richmond
+- The world of the Eloi (the Upperworld, far in the future)
+- The White Sphinx
+- The Palace of Green Porcelain
+- The wells and the Underworld of the Morlocks
+- The forest where Weena is lost
+- The far-future beach under the dying red sun
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+
 ### Other
 
 ## The Girl Who Was Plugged In (James Tiptree Jr., 1973)
@@ -182,6 +238,18 @@ No chapters; the story runs as one continuous piece.
 Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are chapter-like units of events (a scene, section or major event). Base them on the full text in `texts/`.
 
 ### Themes
+
+- The cyborg as a figure of oppression and of emancipation
+- The body versus embodiment
+- Beauty, celebrity and worship
+- The commodification of the human and corporate power
+- New technologies running old oppressive scripts
+- The posthuman (mind and body as separable)
+- Love and identity
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
 
 ### Characters
 
@@ -198,17 +266,18 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 - Davy
 - The sharp-faced lad
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
@@ -226,6 +295,20 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
 
+### Setting
+
+- The city of the future (the street outside Body East)
+- The park where P. Burke attempts suicide
+- The hospital ward
+- The GTX tower
+- The underground lab near Carbondale, Pa.
+- The GTX holocam enclave in Chile
+- The Infante's yacht
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+
 ### Other
 
 ## Speech Sounds (Octavia E. Butler, 1983)
@@ -240,6 +323,18 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 
 ### Themes
 
+- Language and communication
+- Illness and loss (aphasia)
+- Lawlessness and violence
+- Hopelessness and hope (a time of no future)
+- Guilt and jealousy
+- The importance of teachers and protectors
+- Cultural anxieties (war, epidemics, environmental demise, technology, loss of the human)
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+
 ### Characters
 
 - Rye (Valerie Rye)
@@ -249,17 +344,18 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 - Rye's brother
 - The bus driver
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
@@ -277,6 +373,19 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 #### Question guidance (for the LLM)
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+
+### Setting
+
+- Los Angeles after the illness
+- The Washington Boulevard bus
+- Rye's home on Virginia Road
+- Obsidian's car
+- The street and house where the children's mother is killed
+- Pasadena (where Rye's brother lives)
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
 
 ### Other
 
@@ -330,6 +439,19 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 
 ### Themes
 
+- Afrofuturism
+- Identity and belonging (not other, but more)
+- Hybridity and mixed heritage
+- Tradition versus leaving home
+- Wonder and organic fantasy
+- Conflict, prejudice and peacemaking
+- Ancestry, spirituality and the masquerade
+- Communication and harmony
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+
 ### Characters
 
 - Binti (Binti Ekeopara Zuzu Dambu Kaipka of Namib)
@@ -355,17 +477,18 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 - The Night Masquerade
 - Rakumi
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
@@ -384,5 +507,20 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 #### Question guidance (for the LLM)
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+
+### Setting
+
+- Osemba, Binti's Himba hometown in Namib, on Earth
+- The Root (Binti's family home)
+- Third Fish (the living ship)
+- Oomza University
+- Kokure (the Khoush city)
+- The desert of the Enyi Zinariya
+- The salty lake beside Binti's village
+- Saturn
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
 
 ### Other
