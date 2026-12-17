@@ -32,6 +32,7 @@
     <label id="chronoLabel" hidden><input type="checkbox" id="chrono"> Chronological</label>
     <label><input type="checkbox" value="themes"> Themes</label>
     <label><input type="checkbox" value="characters"> Characters</label>
+    <label><input type="checkbox" value="symbols"> Symbols</label>
     <label><input type="checkbox" value="other"> Other</label>
   </span>
   <select id="text">
@@ -144,7 +145,8 @@
     plot: "the plot: what happens, the order of events, and how the story is structured",
     themes: "the themes: the big ideas, messages and questions the work explores",
     characters: "the characters: who they are, what drives them, how they change and relate to each other",
-    other: "other aspects such as setting, style, narration, symbols and historical context"
+    symbols: "the symbols: important objects, images and motifs, what they stand for, and how their meaning develops",
+    other: "other aspects such as setting, style, narration and historical context"
   };
   function systemPrompt() {
     const parts = [];
