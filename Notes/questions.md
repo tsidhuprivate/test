@@ -1,6 +1,6 @@
 # ENGL 393 Questions
 
-> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has five `###` sections: **Plot**, **Themes**, **Characters**, **Symbols** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Characters section, the question list is a template: ask the same questions about every character listed. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
+> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has five `###` sections: **Plot**, **Themes**, **Characters**, **Symbols** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from the lecture notes, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Characters section, the question list is a template: ask the same questions about every character listed. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
 
 ## Frankenstein (Mary Shelley, 1818)
 
@@ -47,6 +47,19 @@
 Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`.
 
 ### Themes
+
+- The dangers of scientific ambition and the technological exploitation of nature
+- The nature and origin of life (the vitalist debate)
+- Reproduction and playing God
+- Sympathy (intra-personal and inter-personal)
+- Social pressure, conformity and rejection
+- Monstrosity and otherness
+- Language, reading and education
+- Who gets to tell the story (narrative framing and reliability)
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
 
 ### Characters
 
@@ -124,6 +137,17 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 
 ### Themes
 
+- Evolution and degeneration
+- The myth of progress and unfounded optimism
+- Class division (capital and labour, the Eloi and the Morlocks)
+- Human extinction and the end of the world
+- Science as a method of discovery (hypothesis and inductive reading)
+- Natural man versus artificial man (the role of education)
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+
 ### Characters
 
 - The Time Traveller
@@ -183,6 +207,18 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 
 ### Themes
 
+- The cyborg as a figure of oppression and of emancipation
+- The body versus embodiment
+- Beauty, celebrity and worship
+- The commodification of the human and corporate power
+- New technologies running old oppressive scripts
+- The posthuman (mind and body as separable)
+- Love and identity
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+
 ### Characters
 
 - The Narrator
@@ -239,6 +275,18 @@ No chapters; the story runs as one continuous piece.
 Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are chapter-like units of events (a scene, section or major event). Base them on the full text in `texts/`.
 
 ### Themes
+
+- Language and communication
+- Illness and loss (aphasia)
+- Lawlessness and violence
+- Hopelessness and hope (a time of no future)
+- Guilt and jealousy
+- The importance of teachers and protectors
+- Cultural anxieties (war, epidemics, environmental demise, technology, loss of the human)
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
 
 ### Characters
 
@@ -329,6 +377,19 @@ No chapters; a short story printed after Binti in this collection.
 Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`.
 
 ### Themes
+
+- Afrofuturism
+- Identity and belonging (not other, but more)
+- Hybridity and mixed heritage
+- Tradition versus leaving home
+- Wonder and organic fantasy
+- Conflict, prejudice and peacemaking
+- Ancestry, spirituality and the masquerade
+- Communication and harmony
+
+#### Question guidance (for the LLM)
+
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
 
 ### Characters
 
