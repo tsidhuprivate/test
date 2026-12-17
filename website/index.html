@@ -15,8 +15,6 @@
   #pw, #model, #msg { flex: 1; }
   #topics { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
   #topics input { accent-color: #000; }
-  #qs { padding: 8px; border-bottom: 1px solid #000; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; max-height: 30vh; overflow-y: auto; }
-  #qs button { white-space: normal; text-align: left; }
   #log { flex: 1; overflow-y: auto; padding: 8px; }
   .m { margin: 0 0 12px; white-space: pre-wrap; }
   .m b { display: block; }
@@ -44,10 +42,10 @@
     <option value="binti_complete_trilogy.txt" data-q="Binti">Binti trilogy (Nnedi Okorafor)</option>
   </select>
   <input id="model" placeholder="model">
+  <button id="quiz" type="button">Ask me a question</button>
   <button id="clear" type="button">Clear chat</button>
   <button id="lockbtn" type="button">Lock</button>
 </header>
-<div id="qs" hidden></div>
 <div id="log"></div>
 <form id="f">
   <input id="msg" autocomplete="off" placeholder="Type a message">
@@ -106,13 +104,13 @@
     }
   }
   textEl.value = localStorage.getItem("geminiText") || "";
-  textEl.onchange = () => { loadText(); showQuestions(); };
+  textEl.onchange = loadText;
 
   const topicBoxes = [...document.querySelectorAll("#topics input")];
   const savedTopics = (localStorage.getItem("geminiTopics") || "").split(",");
   topicBoxes.forEach(cb => {
     cb.checked = savedTopics.includes(cb.value);
-    cb.onchange = () => { localStorage.setItem("geminiTopics", topicBoxes.filter(c => c.checked).map(c => c.value).join(",")); showQuestions(); };
+    cb.onchange = () => localStorage.setItem("geminiTopics", topicBoxes.filter(c => c.checked).map(c => c.value).join(","));
   });
   const TOPICS = {
     plot: "the plot: what happens, the order of events, and how the story is structured",
@@ -124,59 +122,43 @@
     const parts = [];
     const chosen = topicBoxes.filter(c => c.checked).map(c => TOPICS[c.value]);
     if (chosen.length) parts.push("Focus your answers on " + chosen.join("; and ") + ".");
+    const g = guideText();
+    parts.push("When the user asks you to ask them a question, ask one question at a time, wait for their answer, then give brief feedback before the next question." +
+      (g ? " Use this study guide from the user's notes to choose what to ask about:\n\n" + g : ""));
     if (bookText) parts.push("Answer questions about the following text, " + bookName + ". Quote it where helpful.\n\n" + bookText);
     return parts.join("\n\n");
   }
   loadText();
 
-  // Questions from Notes/questions.md: "## Book" > "### Topic" > one question per line ("- ", "* ", "1. " optional).
-  let questions = {};
-  async function loadQuestions() {
+  // Notes/questions.md is a guide for which questions Gemini asks.
+  // Structure: "## Book" > "### Plot|Themes|Characters|Other" > any notes.
+  let guide = {};
+  async function loadGuide() {
     try {
       const res = await fetch("../Notes/questions.md", { cache: "no-cache" });
-      if (!res.ok) throw 0;
+      if (!res.ok) return;
       let book = null, topic = null;
-      for (const raw of (await res.text()).split("\n")) {
-        const line = raw.trim();
-        if (line.startsWith("### ")) { topic = line.slice(4).trim().toLowerCase(); continue; }
-        if (line.startsWith("## ")) { book = line.slice(3).trim(); topic = null; continue; }
-        if (!line || line.startsWith("#") || !book || !topic) continue;
-        const q = line.replace(/^([-*+]|\d+[.)])\s+/, "").trim();
-        if (!q) continue;
-        ((questions[book] ||= {})[topic] ||= []).push(q);
+      for (const line of (await res.text()).split("\n")) {
+        const t = line.trim();
+        if (t.startsWith("### ")) { topic = t.slice(4).trim().toLowerCase(); continue; }
+        if (t.startsWith("## ")) { book = t.slice(3).trim(); topic = null; continue; }
+        if (!book || !topic || !t) continue;
+        ((guide[book] ||= {})[topic] ||= []).push(line);
       }
-    } catch { questions = {}; }
-    showQuestions();
+    } catch {}
   }
-  function currentQuestions() {
-    const opt = textEl.selectedOptions[0];
-    const key = opt && opt.dataset.q;
-    if (!key) return [];
-    const book = Object.keys(questions).find(h => h.toLowerCase().startsWith(key.toLowerCase()));
-    if (!book) return [];
+  function guideText() {
+    const key = textEl.selectedOptions[0]?.dataset.q;
+    if (!key) return "";
+    const book = Object.keys(guide).find(h => h.toLowerCase().startsWith(key.toLowerCase()));
+    if (!book) return "";
     let topics = topicBoxes.filter(c => c.checked).map(c => c.value);
     if (!topics.length) topics = topicBoxes.map(c => c.value);
-    return topics.flatMap(t => questions[book][t] || []);
+    return topics.filter(t => guide[book][t]?.length)
+      .map(t => "### " + t[0].toUpperCase() + t.slice(1) + "\n" + guide[book][t].join("\n")).join("\n\n");
   }
-  function showQuestions() {
-    const box = $("qs");
-    box.textContent = "";
-    box.hidden = !textEl.value;
-    if (box.hidden) return;
-    const qs = currentQuestions();
-    if (!qs.length) { box.append("No questions in Notes/questions.md for this book and topic yet."); return; }
-    const all = document.createElement("button");
-    all.type = "button"; all.textContent = "Ask all (" + qs.length + ")";
-    all.onclick = async () => { for (const q of qs) { if (!(await send(q))) break; } };
-    box.append(all);
-    for (const q of qs) {
-      const b = document.createElement("button");
-      b.type = "button"; b.textContent = q;
-      b.onclick = () => send(q);
-      box.append(b);
-    }
-  }
-  loadQuestions();
+  loadGuide();
+  $("quiz").onclick = () => send("Ask me one question about this.");
 
   function add(who, text) {
     const p = document.createElement("p");
