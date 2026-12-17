@@ -25,6 +25,12 @@
   <button id="unlock" type="button">Unlock</button>
 </header>
 <header id="bar" hidden>
+  <select id="topic">
+    <option value="">Any topic</option>
+    <option value="plot">Plot</option>
+    <option value="themes">Themes</option>
+    <option value="characters">Characters</option>
+  </select>
   <select id="text">
     <option value="">No text</option>
     <option value="frankenstein_1818.txt">Frankenstein (Mary Shelley)</option>
@@ -96,6 +102,21 @@
   }
   textEl.value = localStorage.getItem("geminiText") || "";
   textEl.onchange = loadText;
+
+  const topicEl = $("topic");
+  topicEl.value = localStorage.getItem("geminiTopic") || "";
+  topicEl.onchange = () => localStorage.setItem("geminiTopic", topicEl.value);
+  const TOPICS = {
+    plot: "Focus your answers on the plot: what happens, the order of events, and how the story is structured.",
+    themes: "Focus your answers on the themes: the big ideas, messages and questions the work explores.",
+    characters: "Focus your answers on the characters: who they are, what drives them, how they change and relate to each other."
+  };
+  function systemPrompt() {
+    const parts = [];
+    if (TOPICS[topicEl.value]) parts.push(TOPICS[topicEl.value]);
+    if (bookText) parts.push("Answer questions about the following text, " + bookName + ". Quote it where helpful.\n\n" + bookText);
+    return parts.join("\n\n");
+  }
   loadText();
 
   function add(who, text) {
@@ -127,8 +148,8 @@
         {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-          body: JSON.stringify(bookText ? {
-            systemInstruction: { parts: [{ text: "Answer questions about the following text, " + bookName + ". Quote it where helpful.\n\n" + bookText }] },
+          body: JSON.stringify(systemPrompt() ? {
+            systemInstruction: { parts: [{ text: systemPrompt() }] },
             contents: history
           } : { contents: history })
         }
