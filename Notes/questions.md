@@ -1,6 +1,6 @@
 # ENGL 393 Questions
 
-> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has four `###` sections: **Plot**, **Themes**, **Characters** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Characters section, the question list is a template: ask the same questions about every character listed. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
+> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has five `###` sections: **Plot**, **Themes**, **Characters**, **Symbols** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Characters section, the question list is a template: ask the same questions about every character listed. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
 
 ## Frankenstein (Mary Shelley, 1818)
 
@@ -81,6 +81,8 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 - What does X represent in the text's themes?
 - What key passages or quotes involve X, and why do they matter?
 
+### Symbols
+
 ### Other
 
 ## The Time Machine (H. G. Wells, 1895)
@@ -135,6 +137,8 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 - What does X represent in the text's themes?
 - What key passages or quotes involve X, and why do they matter?
 
+### Symbols
+
 ### Other
 
 ## The Girl Who Was Plugged In (James Tiptree Jr., 1973)
@@ -176,6 +180,8 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 - What does X represent in the text's themes?
 - What key passages or quotes involve X, and why do they matter?
 
+### Symbols
+
 ### Other
 
 ## Speech Sounds (Octavia E. Butler, 1983)
@@ -210,6 +216,8 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 - How does X relate to the other major characters?
 - What does X represent in the text's themes?
 - What key passages or quotes involve X, and why do they matter?
+
+### Symbols
 
 ### Other
 
@@ -299,5 +307,7 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 - How does X relate to the other major characters?
 - What does X represent in the text's themes?
 - What key passages or quotes involve X, and why do they matter?
+
+### Symbols
 
 ### Other
