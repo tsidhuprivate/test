@@ -1,6 +1,6 @@
 # ENGL 393 Questions
 
-> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has five `###` sections: **Plot**, **Themes**, **Characters**, **Symbols** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Characters section, the question list is a template: ask the same questions about every character listed. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
+> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has five `###` sections: **Plot**, **Themes**, **Characters**, **Symbols** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Characters section, the question list is a template: ask the same questions about every character listed. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
 
 ## Frankenstein (Mary Shelley, 1818)
 
@@ -83,6 +83,21 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 
 ### Symbols
 
+- Fire
+- Light and the moon
+- The lightning-struck oak
+- Ice and the Arctic
+- Mont Blanc and the Alps
+- The creature's body
+- The books the creature reads (Paradise Lost, Plutarch's Lives, The Sorrows of Werter)
+- The De Lacey cottage
+- The miniature portrait of Caroline Frankenstein
+- Walton's letters
+
+#### Question guidance (for the LLM)
+
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+
 ### Other
 
 ## The Time Machine (H. G. Wells, 1895)
@@ -139,6 +154,21 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 
 ### Symbols
 
+- The Time Machine
+- The White Sphinx
+- The Palace of Green Porcelain
+- Weena's white flowers
+- Matches and fire
+- The camphor
+- The wells and the Underworld
+- The Eloi and the Morlocks
+- The giant crab-like creatures
+- The dying red sun
+
+#### Question guidance (for the LLM)
+
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+
 ### Other
 
 ## The Girl Who Was Plugged In (James Tiptree Jr., 1973)
@@ -182,6 +212,20 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 
 ### Symbols
 
+- Delphi's body
+- The gods
+- GTX
+- The waldo cabinet
+- The holocam
+- Advertising and products
+- The yacht
+- Greek myth (mortals who love a god)
+- "Zombie" (the narrator's name for the reader)
+
+#### Question guidance (for the LLM)
+
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+
 ### Other
 
 ## Speech Sounds (Octavia E. Butler, 1983)
@@ -218,6 +262,21 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 - What key passages or quotes involve X, and why do they matter?
 
 ### Symbols
+
+- The bus
+- Obsidian's LAPD uniform and badge
+- The obsidian pendant
+- The wheat stalk (rye)
+- Obsidian's car
+- The gun
+- Speech and the loss of language
+- Reading and writing
+- Left-handedness
+- The two children who can speak
+
+#### Question guidance (for the LLM)
+
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
 
 ### Other
 
@@ -309,5 +368,21 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 - What key passages or quotes involve X, and why do they matter?
 
 ### Symbols
+
+- Otjize
+- The edan
+- The astrolabe
+- Binti's okuoko
+- Binti's anklets
+- The Meduse stinger
+- Third Fish and New Fish
+- Treeing and the number five
+- Zinariya
+- The Root
+- The Night Masquerade
+
+#### Question guidance (for the LLM)
+
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
 
 ### Other
