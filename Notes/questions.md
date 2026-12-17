@@ -1,6 +1,6 @@
 # ENGL 393 Questions
 
-> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has five `###` sections: **Plot**, **Themes**, **Characters**, **Symbols** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from the lecture notes, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Characters section, the question list is a template: ask the same questions about every character listed. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
+> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has five `###` sections: **Plot**, **Themes**, **Characters**, **Symbols** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from the lecture notes, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Characters section is a list of character names, one per line in the form `- Name`, and a question template: for the Characters topic, speak as one of those characters and ask the reader questions in the first person. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
 
 ## Frankenstein (Mary Shelley, 1818)
 
@@ -82,17 +82,18 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 - Safie
 - Mr. Kirwin
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
@@ -164,17 +165,18 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 - The Eloi
 - The Morlocks
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
@@ -234,17 +236,18 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 - Davy
 - The sharp-faced lad
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
@@ -297,17 +300,18 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 - Rye's brother
 - The bus driver
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
@@ -416,17 +420,18 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 - The Night Masquerade
 - Rakumi
 
-#### Questions (same for every character)
+#### Questions (asked by the character, in the first person)
 
-Replace `X` with any character listed above and `N` with a chapter number (in the short stories, a section or scene).
+When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
-- Who is X?
-- What happens to X during chapter N?
-- What does X want, and why?
-- How does X change from the beginning to the end of the text?
-- How does X relate to the other major characters?
-- What does X represent in the text's themes?
-- What key passages or quotes involve X, and why do they matter?
+- Who am I?
+- What do I do after X occurs?
+- What happens to me during chapter N?
+- What do I want, and why?
+- How do I change from the beginning to the end of the story?
+- How do I feel about the other major characters, and how do they treat me?
+- What do I represent in the text's themes?
+- What key passages or quotes involve me, and why do they matter?
 
 ### Symbols
 
