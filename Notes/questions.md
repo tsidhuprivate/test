@@ -1,6 +1,6 @@
 # ENGL 393 Questions
 
-> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has six `###` sections: **Plot**, **Themes**, **Characters**, **Symbols**, **Setting** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from the lecture notes, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Setting section is a list of its important places, with guidance for setting questions. Under each text's Characters section is a list of character names (individuals and groups, such as the Eloi or the Meduse), one per line in the form `- Name`, and a question template: for the Characters topic, speak as one of those characters and ask the reader questions in the first person. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
+> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has six `###` sections: **Plot**, **Themes**, **Characters**, **Symbols**, **Setting** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from `Notes/lecture.md`, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Setting section is a list of its important places, with guidance for setting questions. Under each text's Characters section is a list of character names (individuals and groups, such as the Eloi or the Meduse), one per line in the form `- Name`, and a question template: for the Characters topic, speak as one of those characters and ask the reader questions in the first person. Use `Notes/lecture.md` as your main reference for answers: it holds the course lecture notes plus themes and symbols summarized from SparkNotes (Frankenstein, The Time Machine) and LitCharts (Binti). Point to it when you explain an answer. Keep to the facts given here, in `Notes/lecture.md`, and in the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
 
 ## Frankenstein (Mary Shelley, 1818)
 
@@ -44,7 +44,7 @@
 
 #### Question guidance (for the LLM)
 
-Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`.
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Themes
 
@@ -56,10 +56,16 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 - Monstrosity and otherness
 - Language, reading and education
 - Who gets to tell the story (narrative framing and reliability)
+- Isolation and alienation
+- Parental responsibility
+- The nature of goodness
+- Forbidden knowledge
+- Secrecy and its consequences
+- The subjugation of women
 
 #### Question guidance (for the LLM)
 
-Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from `Notes/lecture.md` (the lecture notes and the SparkNotes and LitCharts summaries in it); use those notes and the full text in `texts/` for answers.
 
 ### Characters
 
@@ -109,10 +115,12 @@ Characters can be individuals or groups (for example the Eloi or the Meduse). Wh
 - The De Lacey cottage
 - The miniature portrait of Caroline Frankenstein
 - Walton's letters
+- Sublime nature
+- The story of Adam and Eve
 
 #### Question guidance (for the LLM)
 
-Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Setting
 
@@ -128,7 +136,7 @@ Write symbol questions such as "What does X represent?", "What role does X play 
 
 #### Question guidance (for the LLM)
 
-Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Other
 
@@ -152,7 +160,7 @@ Write setting questions such as "What is X?" or "What happens in X?", where X is
 
 #### Question guidance (for the LLM)
 
-Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`.
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Themes
 
@@ -162,10 +170,12 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 - Human extinction and the end of the world
 - Science as a method of discovery (hypothesis and inductive reading)
 - Natural man versus artificial man (the role of education)
+- Societal decay and entropy
+- A dystopian warning to Victorian England (Victorian decadence)
 
 #### Question guidance (for the LLM)
 
-Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from `Notes/lecture.md` (the lecture notes and the SparkNotes and LitCharts summaries in it); use those notes and the full text in `texts/` for answers.
 
 ### Characters
 
@@ -208,10 +218,11 @@ Characters can be individuals or groups (for example the Eloi or the Meduse). Wh
 - The Eloi and the Morlocks
 - The giant crab-like creatures
 - The dying red sun
+- The great forest
 
 #### Question guidance (for the LLM)
 
-Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Setting
 
@@ -225,7 +236,7 @@ Write symbol questions such as "What does X represent?", "What role does X play 
 
 #### Question guidance (for the LLM)
 
-Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Other
 
@@ -237,7 +248,7 @@ No chapters; the story runs as one continuous piece. For plot questions, treat e
 
 #### Question guidance (for the LLM)
 
-Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are page-length sections: about one page of the original printed story each. Base them on the full text in `texts/`.
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are page-length sections: about one page of the original printed story each. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Themes
 
@@ -251,7 +262,7 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 
 #### Question guidance (for the LLM)
 
-Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from `Notes/lecture.md` (the lecture notes and the SparkNotes and LitCharts summaries in it); use those notes and the full text in `texts/` for answers.
 
 ### Characters
 
@@ -298,7 +309,7 @@ Characters can be individuals or groups (for example the Eloi or the Meduse). Wh
 
 #### Question guidance (for the LLM)
 
-Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Setting
 
@@ -312,7 +323,7 @@ Write symbol questions such as "What does X represent?", "What role does X play 
 
 #### Question guidance (for the LLM)
 
-Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Other
 
@@ -324,7 +335,7 @@ No chapters; the story runs as one continuous piece. For plot questions, treat e
 
 #### Question guidance (for the LLM)
 
-Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are page-length sections: about one page of the original printed story each. Base them on the full text in `texts/`.
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are page-length sections: about one page of the original printed story each. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Themes
 
@@ -338,7 +349,7 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 
 #### Question guidance (for the LLM)
 
-Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from `Notes/lecture.md` (the lecture notes and the SparkNotes and LitCharts summaries in it); use those notes and the full text in `texts/` for answers.
 
 ### Characters
 
@@ -378,7 +389,7 @@ Characters can be individuals or groups (for example the Eloi or the Meduse). Wh
 
 #### Question guidance (for the LLM)
 
-Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Setting
 
@@ -391,7 +402,7 @@ Write symbol questions such as "What does X represent?", "What role does X play 
 
 #### Question guidance (for the LLM)
 
-Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Other
 
@@ -441,7 +452,7 @@ No chapters; a short story printed after Binti in this collection.
 
 #### Question guidance (for the LLM)
 
-Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`.
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Themes
 
@@ -453,10 +464,14 @@ Write plot questions about cause and sequence, such as "After X happens, what ha
 - Conflict, prejudice and peacemaking
 - Ancestry, spirituality and the masquerade
 - Communication and harmony
+- Home and travel
+- Science and the ethics of research
+- Community, friendship and belonging
+- Fear and prejudice versus curiosity
 
 #### Question guidance (for the LLM)
 
-Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from the lecture notes in `Notes/lecture.md`; use those notes and the full text in `texts/` for answers.
+Write theme questions in the form "How is the theme of X shown in the book?", where X is a theme from the list above. The themes come from `Notes/lecture.md` (the lecture notes and the SparkNotes and LitCharts summaries in it); use those notes and the full text in `texts/` for answers.
 
 ### Characters
 
@@ -516,7 +531,7 @@ Characters can be individuals or groups (for example the Eloi or the Meduse). Wh
 
 #### Question guidance (for the LLM)
 
-Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Setting
 
@@ -531,6 +546,6 @@ Write symbol questions such as "What does X represent?", "What role does X play 
 
 #### Question guidance (for the LLM)
 
-Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`, and use `Notes/lecture.md` for answers.
 
 ### Other

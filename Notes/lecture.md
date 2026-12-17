@@ -152,6 +152,29 @@
 - Is the story even correctly told?
 - What is the true version of the story, what really happened, is there a hero or a villain?
 
+### Supplementary Notes: Themes and Symbols (from SparkNotes)
+
+Summarized (not quoted) from SparkNotes ([themes](https://www.sparknotes.com/lit/frankenstein/themes/), [motifs](https://www.sparknotes.com/lit/frankenstein/motifs/), [symbols](https://www.sparknotes.com/lit/frankenstein/symbols/)).
+
+- Themes:
+  - The consequences of unchecked ambition: Victor's ambition costs the lives of the people he loves, while Walton turns back to protect his crew
+  - The effects of isolation: isolation both causes evil and punishes it, for Victor and the creature alike, and can lead to self-destruction
+  - Parental responsibility: Victor fails as a "parent" by abandoning his creation and refusing responsibility for it
+  - The nature of goodness: Walton comes across as good, Victor does not, and whether the creature is good is left open
+  - The dangers of forbidden knowledge: Victor and Walton both chase dangerous knowledge, but only Walton seems to learn from it
+  - Monstrosity: the label fits the creature's looks and violence, but also Victor, his methods, and even the novel's stitched-together form
+  - The destructive nature of secrecy: Victor's secrecy contributes to the deaths of Justine, Henry and Elizabeth, and he only drops it when dying
+- Motifs:
+  - Subjugation of women: most women in the novel are passive and suffer or die, which may highlight the men's destructive behaviour
+  - Abortion: the creature is described as a deformed, failed creation, and Victor's destruction of the female creature is framed the same way
+  - Adam and Eve's creation: Victor casts himself as God, and the creature echoes Paradise Lost, especially its Satan figure
+  - Letters: the story comes through Walton's letters and characters' first-hand accounts, so they reveal their feelings directly
+- Symbols:
+  - Light and fire: light stands for knowledge and discovery; fire is its dangerous side, recalling Prometheus, who was punished for giving knowledge
+  - Ice: isolation, alienation and emotional coldness; it frames the novel and mirrors Victor's fate
+  - The creature: the consequences of reckless science without responsibility; he becomes violent only after Victor rejects him
+  - Sublime nature: the Alps and the Arctic renew Walton, Victor and the creature, reflecting Romantic ideals
+
 ## The Time Machine
 
 ### Methods of Science Fiction in The Time Machine
@@ -219,6 +242,18 @@
 - Natural man — the product of natural selection
 - Artificial Man — the product of education
 - Any hopes for improvement lie with the artificial man
+
+### Supplementary Notes: Themes and Symbols (from SparkNotes)
+
+Summarized (not quoted) from SparkNotes ([overview](https://www.sparknotes.com/lit/timemachine/), [full book analysis](https://www.sparknotes.com/lit/timemachine/plot-analysis/)). SparkNotes has no separate themes or symbols page for this book.
+
+- Themes: evolution, class disparity, and societal decay
+- Two threads: an adventure story about the Eloi and the Morlocks in 802,701 AD, and science fiction about time travel
+- Archetypes: the journey to the underworld, the fear of the great forest, and the bond with Weena echo older imagery tied to the human psyche
+- Dystopian warning: the future is a warning to late Victorian England to change course before it ends up like the Eloi
+- The Eloi: a satire of Victorian decadence
+- The Morlocks: can be read as a Marxist critique of capitalism
+- Entropy and decay: Wells drew these ideas from his teacher, Thomas Henry Huxley, in imagining where evolution leads
 
 ## Science Fiction and Visual Media
 
@@ -385,6 +420,19 @@ Tiptree's story thus calls us to participate actively in the construction of mor
 
 What I think is interesting about Binti is that it pulls themes from both Western Sci Fi and provides a refreshing view of sci fi through Afrofuturism.
 - Even Binti's mixed DNA might be representative of genres themselves—she is not confined to Human, Meduse, Zinariya, or New Fish.
+
+### Supplementary Notes: Themes and Symbols (from LitCharts)
+
+Summarized (not quoted) from LitCharts ([summary and analysis](https://www.litcharts.com/lit/binti/summary-and-analysis), [otjize](https://www.litcharts.com/lit/binti/symbols/otjize)). LitCharts covers the first novella, Binti.
+
+- Themes (LitCharts tracks these through the book):
+  - [Identity, Home, and Travel](https://www.litcharts.com/lit/binti/themes/identity-home-and-travel): Binti's sense of self is rooted in her Himba homeland and its rituals, and leaving home forces her to rethink who she is
+  - [Science, Humanity, and the Ethics of Research](https://www.litcharts.com/lit/binti/themes/science-humanity-and-the-ethics-of-research): math and learning are a way to connect across cultures, and the Oomza Uni plot raises questions about how knowledge is pursued and used
+  - [Community, Friendship, and Belonging](https://www.litcharts.com/lit/binti/themes/community-friendship-and-belonging): Binti finds friends who share her interests, and she and the Meduse come to see each other as individuals
+  - [Fear and Prejudice vs. Curiosity](https://www.litcharts.com/lit/binti/themes/fear-and-prejudice-vs-curiosity): fear of and bias against the Himba and the Meduse are set against the openness that lets characters understand one another
+- Symbols:
+  - Otjize: stands for Binti's Himba culture and her changing tie to it; because she shares it with the Meduse and makes it again at Oomza Uni, it suggests culture is not bound to one place
+  - Okuoko: Binti's braided hair, which echoes the Meduse's tentacles and hints that the two have more in common than they first thought
 
 ## Review & Exam
 
