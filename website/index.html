@@ -36,6 +36,7 @@
     <label id="chronoLabel" hidden><input type="checkbox" id="chrono"> Chronological</label>
     <label><input type="checkbox" value="themes"> Themes</label>
     <label><input type="checkbox" value="characters"> Characters</label>
+    <label><input type="checkbox" value="setting"> Setting</label>
     <label><input type="checkbox" value="symbols"> Symbols</label>
     <label><input type="checkbox" value="other"> Other</label>
   </span>
@@ -164,7 +165,8 @@
     themes: "the themes: the big ideas, messages and questions the work explores",
     characters: "the characters: who they are, what drives them, how they change and relate to each other",
     symbols: "the symbols: important objects, images and motifs, what they stand for, and how their meaning develops",
-    other: "other aspects such as setting, style, narration and historical context"
+    setting: "the setting: the important places, what they are like, and what happens in them",
+    other: "other aspects such as style, narration and historical context"
   };
   function systemPrompt() {
     const parts = [];
@@ -226,7 +228,7 @@
 
   // Who the AI is in the chat: a name per topic, or a character from the book for Characters.
   // With several topics ticked, each new question rotates to the next one.
-  const PERSONAS = { plot: "Lore Master", themes: "The Philosopher", symbols: "The Oracle", other: "The Archivist" };
+  const PERSONAS = { plot: "Lore Master", themes: "The Philosopher", setting: "The Cartographer", symbols: "The Oracle", other: "The Archivist" };
   let persona = null, personaTurn = 0;
   function pickPersona() {
     const ticked = topicBoxes.filter(c => c.checked).map(c => c.value);
