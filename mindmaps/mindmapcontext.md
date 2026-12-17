@@ -4,7 +4,7 @@ A reusable guide for building a course mind map in Mermaid. Every class uses the
 
 ## Files and setup
 
-- One folder per class, e.g. `engl 393/`, holding:
+- Mind maps live under `mindmaps/`, one folder per class, e.g. `mindmaps/engl 393/`; course readings as plain text live in `texts/`. Each class folder holds:
   - `<class>mindmap.md`: the Mermaid code block (e.g. `engl393mindmap.md`)
   - `<class>mindmapcontext.md` (optional): a short list of that class's nodes, IDs and structure, written in the "Class content" format below
 - The map is a Mermaid `flowchart TD` (not the `mindmap` diagram type)
