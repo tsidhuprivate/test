@@ -1,6 +1,6 @@
 # ENGL 393 Questions
 
-> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has five `###` sections: **Plot**, **Themes**, **Characters**, **Symbols** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from the lecture notes, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Characters section is a list of character names, one per line in the form `- Name`, and a question template: for the Characters topic, speak as one of those characters and ask the reader questions in the first person. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
+> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has six `###` sections: **Plot**, **Themes**, **Characters**, **Symbols**, **Setting** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from the lecture notes, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Setting section is a list of its important places, with guidance for setting questions. Under each text's Characters section is a list of character names, one per line in the form `- Name`, and a question template: for the Characters topic, speak as one of those characters and ask the reader questions in the first person. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
 
 ## Frankenstein (Mary Shelley, 1818)
 
@@ -112,6 +112,22 @@ When the Characters topic is chosen, speak as one character from the list above 
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
 
+### Setting
+
+- Walton's ship in the Arctic
+- Archangel and St. Petersburgh
+- Geneva and the family house at Belrive
+- Ingolstadt (the university and Victor's laboratory)
+- The valley of Chamounix, Montanvert and Mont Blanc
+- The De Lacey cottage and the creature's hovel
+- The Orkney Islands (where Victor works on the second creature)
+- Ireland (where Victor is charged with Clerval's murder)
+- Evian (Victor and Elizabeth's wedding night)
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+
 ### Other
 
 ## The Time Machine (H. G. Wells, 1895)
@@ -195,6 +211,20 @@ When the Characters topic is chosen, speak as one character from the list above 
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
 
+### Setting
+
+- The Time Traveller's house and laboratory in Richmond
+- The world of the Eloi (the Upperworld, far in the future)
+- The White Sphinx
+- The Palace of Green Porcelain
+- The wells and the Underworld of the Morlocks
+- The forest where Weena is lost
+- The far-future beach under the dying red sun
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+
 ### Other
 
 ## The Girl Who Was Plugged In (James Tiptree Jr., 1973)
@@ -265,6 +295,20 @@ When the Characters topic is chosen, speak as one character from the list above 
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
 
+### Setting
+
+- The city of the future (the street outside Body East)
+- The park where P. Burke attempts suicide
+- The hospital ward
+- The GTX tower
+- The underground lab near Carbondale, Pa.
+- The GTX holocam enclave in Chile
+- The Infante's yacht
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
+
 ### Other
 
 ## Speech Sounds (Octavia E. Butler, 1983)
@@ -329,6 +373,19 @@ When the Characters topic is chosen, speak as one character from the list above 
 #### Question guidance (for the LLM)
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+
+### Setting
+
+- Los Angeles after the illness
+- The Washington Boulevard bus
+- Rye's home on Virginia Road
+- Obsidian's car
+- The street and house where the children's mother is killed
+- Pasadena (where Rye's brother lives)
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
 
 ### Other
 
@@ -450,5 +507,20 @@ When the Characters topic is chosen, speak as one character from the list above 
 #### Question guidance (for the LLM)
 
 Write symbol questions such as "What does X represent?", "What role does X play in the story?" or "What is X?", where X is a symbol from the list above. Base them on the full text in `texts/`.
+
+### Setting
+
+- Osemba, Binti's Himba hometown in Namib, on Earth
+- The Root (Binti's family home)
+- Third Fish (the living ship)
+- Oomza University
+- Kokure (the Khoush city)
+- The desert of the Enyi Zinariya
+- The salty lake beside Binti's village
+- Saturn
+
+#### Question guidance (for the LLM)
+
+Write setting questions such as "What is X?" or "What happens in X?", where X is a place from the list above. Base them on the full text in `texts/`.
 
 ### Other
