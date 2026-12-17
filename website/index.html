@@ -194,6 +194,7 @@
     const g = guideText();
     parts.push("When the user asks you to ask them a question, ask one question at a time, wait for their answer, then give brief feedback before the next question." +
       (g ? " Use this study guide from the user's notes to choose what to ask about:\n\n" + g : ""));
+    if (lectureNotes) parts.push("The user's course lecture notes (Notes/lecture.md) follow. Use them as your main reference when answering and when giving feedback, and point to them when they back up a point, for example \"Your lecture notes say...\" with the section name. Where the notes don't cover something, use the text itself.\n\n" + lectureNotes);
     for (const b of books) parts.push("Answer questions about the following text, " + b.name + ". Quote it where helpful.\n\n" + b.text);
     return parts.join("\n\n");
   }
@@ -202,7 +203,9 @@
 
   // Notes/questions.md is a guide for which questions Gemini asks.
   // Structure: "## Book" > "### Plot|Themes|Characters|Other" > any notes.
-  let guide = {}, guidePreamble = [];
+  let guide = {}, guidePreamble = [], lectureNotes = "";
+  // Notes/lecture.md: the course lecture notes, sent whole as the reference for answers and feedback.
+  fetch("../Notes/lecture.md", { cache: "no-cache" }).then(r => r.ok ? r.text() : "").then(t => { lectureNotes = t; }).catch(() => {});
   async function loadGuide() {
     try {
       const res = await fetch("../Notes/questions.md", { cache: "no-cache" });
