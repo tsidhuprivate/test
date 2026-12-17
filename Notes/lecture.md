@@ -421,6 +421,19 @@ Tiptree's story thus calls us to participate actively in the construction of mor
 What I think is interesting about Binti is that it pulls themes from both Western Sci Fi and provides a refreshing view of sci fi through Afrofuturism.
 - Even Binti's mixed DNA might be representative of genres themselves—she is not confined to Human, Meduse, Zinariya, or New Fish.
 
+### Supplementary Notes: Themes and Symbols (from LitCharts)
+
+Summarized (not quoted) from LitCharts ([summary and analysis](https://www.litcharts.com/lit/binti/summary-and-analysis), [otjize](https://www.litcharts.com/lit/binti/symbols/otjize)). LitCharts covers the first novella, Binti.
+
+- Themes (LitCharts tracks these through the book):
+  - [Identity, Home, and Travel](https://www.litcharts.com/lit/binti/themes/identity-home-and-travel): Binti's sense of self is rooted in her Himba homeland and its rituals, and leaving home forces her to rethink who she is
+  - [Science, Humanity, and the Ethics of Research](https://www.litcharts.com/lit/binti/themes/science-humanity-and-the-ethics-of-research): math and learning are a way to connect across cultures, and the Oomza Uni plot raises questions about how knowledge is pursued and used
+  - [Community, Friendship, and Belonging](https://www.litcharts.com/lit/binti/themes/community-friendship-and-belonging): Binti finds friends who share her interests, and she and the Meduse come to see each other as individuals
+  - [Fear and Prejudice vs. Curiosity](https://www.litcharts.com/lit/binti/themes/fear-and-prejudice-vs-curiosity): fear of and bias against the Himba and the Meduse are set against the openness that lets characters understand one another
+- Symbols:
+  - Otjize: stands for Binti's Himba culture and her changing tie to it; because she shares it with the Meduse and makes it again at Oomza Uni, it suggests culture is not bound to one place
+  - Okuoko: Binti's braided hair, which echoes the Meduse's tentacles and hints that the two have more in common than they first thought
+
 ## Review & Exam
 
 - Mainly comparing and contrasting/making connections across works
