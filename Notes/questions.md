@@ -1,6 +1,6 @@
 # ENGL 393 Questions
 
-> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has six `###` sections: **Plot**, **Themes**, **Characters**, **Symbols**, **Setting** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from the lecture notes, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Setting section is a list of its important places, with guidance for setting questions. Under each text's Characters section is a list of character names, one per line in the form `- Name`, and a question template: for the Characters topic, speak as one of those characters and ask the reader questions in the first person. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
+> **For an LLM reading this file.** This file is a study guide for ENGL 393, a science fiction literature course. It covers the five course texts, each under its own `##` heading. Each text has six `###` sections: **Plot**, **Themes**, **Characters**, **Symbols**, **Setting** and **Other**. Use it as background when you write questions or answers about a text. Under each text's Plot section is its list of chapters (Binti is split by book first, then chapter). Under each text's Themes section is a list of its themes, taken from the lecture notes, with guidance for theme questions. Under each text's Symbols section is a list of its main symbols, with guidance for symbol questions. Under each text's Setting section is a list of its important places, with guidance for setting questions. Under each text's Characters section is a list of character names (individuals and groups, such as the Eloi or the Meduse), one per line in the form `- Name`, and a question template: for the Characters topic, speak as one of those characters and ask the reader questions in the first person. Keep to the facts given here and to the full texts in `texts/`, and treat a section that is still empty as "nothing added yet".
 
 ## Frankenstein (Mary Shelley, 1818)
 
@@ -81,10 +81,12 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 - Agatha De Lacey
 - Safie
 - Mr. Kirwin
+- The cottagers (the De Lacey family as a group)
+- The villagers who attack the creature
 
 #### Questions (asked by the character, in the first person)
 
-When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
+Characters can be individuals or groups (for example the Eloi or the Meduse). When the Characters topic is chosen, speak as one character or group from the list above and ask the reader questions in the first person, as that character (a group speaks as "we": "Who are we?", "What do we do after X occurs?"). Use the name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
 - Who am I?
 - What do I do after X occurs?
@@ -183,7 +185,7 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 
 #### Questions (asked by the character, in the first person)
 
-When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
+Characters can be individuals or groups (for example the Eloi or the Meduse). When the Characters topic is chosen, speak as one character or group from the list above and ask the reader questions in the first person, as that character (a group speaks as "we": "Who are we?", "What do we do after X occurs?"). Use the name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
 - Who am I?
 - What do I do after X occurs?
@@ -265,10 +267,13 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 - Nurse Fleming
 - Davy
 - The sharp-faced lad
+- GTX
+- The gods (the celebrity godlings)
+- The crowd
 
 #### Questions (asked by the character, in the first person)
 
-When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
+Characters can be individuals or groups (for example the Eloi or the Meduse). When the Characters topic is chosen, speak as one character or group from the list above and ask the reader questions in the first person, as that character (a group speaks as "we": "Who are we?", "What do we do after X occurs?"). Use the name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
 - Who am I?
 - What do I do after X occurs?
@@ -343,10 +348,11 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 - The children's mother
 - Rye's brother
 - The bus driver
+- The bus passengers
 
 #### Questions (asked by the character, in the first person)
 
-When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
+Characters can be individuals or groups (for example the Eloi or the Meduse). When the Characters topic is chosen, speak as one character or group from the list above and ask the reader questions in the first person, as that character (a group speaks as "we": "Who are we?", "What do we do after X occurs?"). Use the name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
 - Who am I?
 - What do I do after X occurs?
@@ -476,10 +482,14 @@ Write theme questions in the form "How is the theme of X shown in the book?", wh
 - The Ariya
 - The Night Masquerade
 - Rakumi
+- The Meduse
+- The Khoush
+- The Himba
+- The Enyi Zinariya
 
 #### Questions (asked by the character, in the first person)
 
-When the Characters topic is chosen, speak as one character from the list above and ask the reader questions in the first person, as that character. Use the character's name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
+Characters can be individuals or groups (for example the Eloi or the Meduse). When the Characters topic is chosen, speak as one character or group from the list above and ask the reader questions in the first person, as that character (a group speaks as "we": "Who are we?", "What do we do after X occurs?"). Use the name exactly as listed, since it is shown as your name in the chat. Replace `X` with an event and `N` with a chapter number (in the short stories, a section or scene). Ask the same kinds of questions for every character:
 
 - Who am I?
 - What do I do after X occurs?
