@@ -7,12 +7,14 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #fff; color: #000; font: 16px/1.5 monospace; display: flex; flex-direction: column; height: 100vh; }
-  header, form { display: flex; gap: 8px; padding: 8px; border-bottom: 1px solid #000; }
-  form { border-bottom: 0; border-top: 1px solid #000; }
+  header, form { display: flex; flex-wrap: wrap; gap: 8px; padding: 8px; border-bottom: 1px solid #000; }
+  form { flex-wrap: nowrap; border-bottom: 0; border-top: 1px solid #000; }
   input, button, select { font: inherit; color: #000; background: #fff; border: 1px solid #000; padding: 6px 8px; }
-  button { cursor: pointer; }
+  button { cursor: pointer; white-space: nowrap; }
   button:hover { background: #000; color: #fff; }
   #pw, #model, #msg { flex: 1; }
+  #topics { display: flex; gap: 8px; align-items: center; white-space: nowrap; }
+  #topics input { accent-color: #000; }
   #log { flex: 1; overflow-y: auto; padding: 8px; }
   .m { margin: 0 0 12px; white-space: pre-wrap; }
   .m b { display: block; }
@@ -25,15 +27,26 @@
   <button id="unlock" type="button">Unlock</button>
 </header>
 <header id="bar" hidden>
+  <span id="topics">
+    <label><input type="checkbox" value="plot"> Plot</label>
+    <label><input type="checkbox" value="themes"> Themes</label>
+    <label><input type="checkbox" value="characters"> Characters</label>
+    <label><input type="checkbox" value="other"> Other</label>
+  </span>
   <select id="text">
     <option value="">No text</option>
-    <option value="frankenstein_1818.txt">Frankenstein (Mary Shelley)</option>
-    <option value="the_time_machine_1895.txt">The Time Machine (H. G. Wells)</option>
-    <option value="the_girl_who_was_plugged_in.txt">The Girl Who Was Plugged In (James Tiptree Jr.)</option>
-    <option value="speech_sounds.txt">Speech Sounds (Octavia E. Butler)</option>
-    <option value="binti_complete_trilogy.txt">Binti trilogy (Nnedi Okorafor)</option>
+    <option value="frankenstein_1818.txt" data-q="Frankenstein">Frankenstein (Mary Shelley)</option>
+    <option value="the_time_machine_1895.txt" data-q="The Time Machine">The Time Machine (H. G. Wells)</option>
+    <option value="the_girl_who_was_plugged_in.txt" data-q="The Girl Who Was Plugged In">The Girl Who Was Plugged In (James Tiptree Jr.)</option>
+    <option value="speech_sounds.txt" data-q="Speech Sounds">Speech Sounds (Octavia E. Butler)</option>
+    <option value="binti_complete_trilogy.txt" data-q="Binti">Binti trilogy (Nnedi Okorafor)</option>
+  </select>
+  <select id="provider">
+    <option value="gemini">Gemini</option>
+    <option value="openai">OpenAI</option>
   </select>
   <input id="model" placeholder="model">
+  <button id="quiz" type="button">Ask me a question</button>
   <button id="clear" type="button">Clear chat</button>
   <button id="lockbtn" type="button">Lock</button>
 </header>
@@ -44,14 +57,24 @@
 </form>
 <script src="crypto.js"></script>
 <script>
-  // Encrypted Gemini key. Make it with encrypt.html; only the password can unlock it.
+  // Encrypted API keys. Make them with encrypt.html; only the password can unlock them.
+  const ENCRYPTED_OPENAI_KEY = "t5tGPV2vihMm4YZXLZ+d3YXwBMdnMPr/nq5vwmdmWsmv6Z9f8J4Ii2raTlmLhVB5EEhifsPSNRmNbltD5OgNHKSzEcggjNsBEcRhR6dTzMzsry/o2uk3Ugp3Zhgpe7JOuq9qAoWedF42gZQj78cahoUQtEHU9rUYccU3UcR79yZKWh5OD9QUV3o6rvXohR+QjFkoORxWSOnFtJFExpS3hcYk3OF7ppmchiXCYhtUBeGHneGNN3TWKarNCCa3b5UX5Oh3L3x6yT+61Tudrn3klw==";
   const ENCRYPTED_KEY = "7Jfjd+5l3SMf/1JOIZS1dzBx+cn5l/Y0jwQXnjLfmVmXiu0YxOx7AXmB2z1E2y9HMFqQLdUXKgXXbyyCyMHn9jMkjePU8xFjgCCcx2+mCgoTym9TJYyxTeJR8eZXrd5i+Q==";
 
   const $ = id => document.getElementById(id);
-  const modelEl = $("model"), log = $("log");
+  const modelEl = $("model"), providerEl = $("provider"), log = $("log");
+  const PROVIDERS = {
+    gemini: { name: "Gemini", defaultModel: "gemini-flash-latest" },
+    openai: { name: "OpenAI", defaultModel: "gpt-6-luna" }
+  };
   let apiKey = localStorage.getItem("geminiKey") || "";
-  modelEl.value = localStorage.getItem("geminiModel") || "gemini-flash-latest";
-  modelEl.onchange = () => localStorage.setItem("geminiModel", modelEl.value.trim());
+  let openaiKey = localStorage.getItem("openaiKey") || "";
+  providerEl.value = localStorage.getItem("provider") || "gemini";
+  const modelKey = () => providerEl.value + "Model";
+  function showModel() { modelEl.value = localStorage.getItem(modelKey()) || PROVIDERS[providerEl.value].defaultModel; }
+  showModel();
+  providerEl.onchange = () => { localStorage.setItem("provider", providerEl.value); showModel(); };
+  modelEl.onchange = () => localStorage.setItem(modelKey(), modelEl.value.trim());
 
   function showUnlocked(on) { $("lock").hidden = on; $("bar").hidden = !on; (on ? $("msg") : $("pw")).focus(); }
   showUnlocked(!!apiKey);
@@ -62,6 +85,10 @@
     try {
       apiKey = await decryptSecret(ENCRYPTED_KEY, $("pw").value);
       localStorage.setItem("geminiKey", apiKey);
+      if (ENCRYPTED_OPENAI_KEY) {
+        openaiKey = await decryptSecret(ENCRYPTED_OPENAI_KEY, $("pw").value);
+        localStorage.setItem("openaiKey", openaiKey);
+      }
       $("pw").value = "";
       showUnlocked(true);
     } catch { add("Error", "Wrong password."); }
@@ -69,7 +96,11 @@
   }
   $("unlock").onclick = unlock;
   $("pw").onkeydown = e => { if (e.key === "Enter") unlock(); };
-  $("lockbtn").onclick = () => { apiKey = ""; localStorage.removeItem("geminiKey"); showUnlocked(false); };
+  $("lockbtn").onclick = () => {
+    apiKey = openaiKey = "";
+    localStorage.removeItem("geminiKey"); localStorage.removeItem("openaiKey");
+    showUnlocked(false);
+  };
 
   let history = [];
   let bookText = "", bookName = "";
@@ -96,7 +127,60 @@
   }
   textEl.value = localStorage.getItem("geminiText") || "";
   textEl.onchange = loadText;
+
+  const topicBoxes = [...document.querySelectorAll("#topics input")];
+  const savedTopics = (localStorage.getItem("geminiTopics") || "").split(",");
+  topicBoxes.forEach(cb => {
+    cb.checked = savedTopics.includes(cb.value);
+    cb.onchange = () => localStorage.setItem("geminiTopics", topicBoxes.filter(c => c.checked).map(c => c.value).join(","));
+  });
+  const TOPICS = {
+    plot: "the plot: what happens, the order of events, and how the story is structured",
+    themes: "the themes: the big ideas, messages and questions the work explores",
+    characters: "the characters: who they are, what drives them, how they change and relate to each other",
+    other: "other aspects such as setting, style, narration, symbols and historical context"
+  };
+  function systemPrompt() {
+    const parts = [];
+    const chosen = topicBoxes.filter(c => c.checked).map(c => TOPICS[c.value]);
+    if (chosen.length) parts.push("Focus your answers on " + chosen.join("; and ") + ".");
+    const g = guideText();
+    parts.push("When the user asks you to ask them a question, ask one question at a time, wait for their answer, then give brief feedback before the next question." +
+      (g ? " Use this study guide from the user's notes to choose what to ask about:\n\n" + g : ""));
+    if (bookText) parts.push("Answer questions about the following text, " + bookName + ". Quote it where helpful.\n\n" + bookText);
+    return parts.join("\n\n");
+  }
   loadText();
+
+  // Notes/questions.md is a guide for which questions Gemini asks.
+  // Structure: "## Book" > "### Plot|Themes|Characters|Other" > any notes.
+  let guide = {};
+  async function loadGuide() {
+    try {
+      const res = await fetch("../Notes/questions.md", { cache: "no-cache" });
+      if (!res.ok) return;
+      let book = null, topic = null;
+      for (const line of (await res.text()).split("\n")) {
+        const t = line.trim();
+        if (t.startsWith("### ")) { topic = t.slice(4).trim().toLowerCase(); continue; }
+        if (t.startsWith("## ")) { book = t.slice(3).trim(); topic = null; continue; }
+        if (!book || !topic || !t) continue;
+        ((guide[book] ||= {})[topic] ||= []).push(line);
+      }
+    } catch {}
+  }
+  function guideText() {
+    const key = textEl.selectedOptions[0]?.dataset.q;
+    if (!key) return "";
+    const book = Object.keys(guide).find(h => h.toLowerCase().startsWith(key.toLowerCase()));
+    if (!book) return "";
+    let topics = topicBoxes.filter(c => c.checked).map(c => c.value);
+    if (!topics.length) topics = topicBoxes.map(c => c.value);
+    return topics.filter(t => guide[book][t]?.length)
+      .map(t => "### " + t[0].toUpperCase() + t.slice(1) + "\n" + guide[book][t].join("\n")).join("\n\n");
+  }
+  loadGuide();
+  $("quiz").onclick = () => send("Ask me one question about this.");
 
   function add(who, text) {
     const p = document.createElement("p");
@@ -111,39 +195,66 @@
 
   $("clear").onclick = () => { history = []; log.textContent = ""; };
 
-  $("f").onsubmit = async e => {
+  $("f").onsubmit = e => {
     e.preventDefault();
     const text = $("msg").value.trim();
     if (!text) return;
-    if (!apiKey) { add("Error", "Enter the password and press Unlock first."); return; }
     $("msg").value = "";
+    send(text);
+  };
+
+  // history items: { role: "user" | "assistant", text }
+  async function callGemini(model, system) {
+    const res = await fetch(
+      "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        body: JSON.stringify({
+          ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+          contents: history.map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.text }] }))
+        })
+      }
+    );
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || res.statusText);
+    return (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+  }
+
+  async function callOpenAI(model, system) {
+    const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + openaiKey },
+      body: JSON.stringify({
+        model,
+        messages: [...(system ? [{ role: "system", content: system }] : []), ...history.map(m => ({ role: m.role, content: m.text }))]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || res.statusText);
+    return data.choices?.[0]?.message?.content || "";
+  }
+
+  // Returns true if the model answered.
+  async function send(text) {
+    const provider = providerEl.value, info = PROVIDERS[provider];
+    if (!(provider === "openai" ? openaiKey : apiKey)) { showUnlocked(false); add("Error", "Enter the password and press Unlock first."); return false; }
     add("You", text);
-    history.push({ role: "user", parts: [{ text }] });
-    const reply = add("Gemini", "...");
+    history.push({ role: "user", text });
+    const reply = add(info.name, "...");
     try {
-      const model = modelEl.value.trim() || "gemini-flash-latest";
-      const res = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-          body: JSON.stringify(bookText ? {
-            systemInstruction: { parts: [{ text: "Answer questions about the following text, " + bookName + ". Quote it where helpful.\n\n" + bookText }] },
-            contents: history
-          } : { contents: history })
-        }
-      );
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || res.statusText);
-      const out = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("") || "(no reply)";
+      const model = modelEl.value.trim() || info.defaultModel;
+      const out = (await (provider === "openai" ? callOpenAI : callGemini)(model, systemPrompt())) || "(no reply)";
       reply.lastChild.textContent = out;
-      history.push({ role: "model", parts: [{ text: out }] });
+      history.push({ role: "assistant", text: out });
+      return true;
     } catch (err) {
       history.pop();
       reply.firstChild.textContent = "Error";
       reply.lastChild.textContent = err.message;
+      return false;
     }
-  };
+  }
 </script>
 </body>
 </html>
