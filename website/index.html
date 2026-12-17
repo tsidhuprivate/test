@@ -9,7 +9,7 @@
   body { margin: 0; background: #fff; color: #000; font: 16px/1.5 monospace; display: flex; flex-direction: column; height: 100vh; }
   header, form { display: flex; gap: 8px; padding: 8px; border-bottom: 1px solid #000; }
   form { border-bottom: 0; border-top: 1px solid #000; }
-  input, button { font: inherit; color: #000; background: #fff; border: 1px solid #000; padding: 6px 8px; }
+  input, button, select { font: inherit; color: #000; background: #fff; border: 1px solid #000; padding: 6px 8px; }
   button { cursor: pointer; }
   button:hover { background: #000; color: #fff; }
   #pw, #model, #msg { flex: 1; }
@@ -25,6 +25,14 @@
   <button id="unlock" type="button">Unlock</button>
 </header>
 <header id="bar" hidden>
+  <select id="text">
+    <option value="">No text</option>
+    <option value="frankenstein_1818.txt">Frankenstein (Mary Shelley)</option>
+    <option value="the_time_machine_1895.txt">The Time Machine (H. G. Wells)</option>
+    <option value="the_girl_who_was_plugged_in.txt">The Girl Who Was Plugged In (James Tiptree Jr.)</option>
+    <option value="speech_sounds.txt">Speech Sounds (Octavia E. Butler)</option>
+    <option value="binti_complete_trilogy.txt">Binti trilogy (Nnedi Okorafor)</option>
+  </select>
   <input id="model" placeholder="model">
   <button id="clear" type="button">Clear chat</button>
   <button id="lockbtn" type="button">Lock</button>
@@ -64,6 +72,31 @@
   $("lockbtn").onclick = () => { apiKey = ""; localStorage.removeItem("geminiKey"); showUnlocked(false); };
 
   let history = [];
+  let bookText = "", bookName = "";
+
+  const textEl = $("text");
+  async function loadText() {
+    const file = textEl.value;
+    localStorage.setItem("geminiText", file);
+    history = []; log.textContent = "";
+    bookText = ""; bookName = "";
+    if (!file) return;
+    bookName = textEl.selectedOptions[0].textContent;
+    const note = add("Text", "Loading " + bookName + "...");
+    try {
+      const res = await fetch("../texts/" + file);
+      if (!res.ok) throw new Error("couldn't load " + file + " (" + res.status + ")");
+      bookText = await res.text();
+      note.lastChild.textContent = bookName + " loaded. Ask anything about it.";
+    } catch (err) {
+      bookName = "";
+      note.firstChild.textContent = "Error";
+      note.lastChild.textContent = err.message;
+    }
+  }
+  textEl.value = localStorage.getItem("geminiText") || "";
+  textEl.onchange = loadText;
+  loadText();
 
   function add(who, text) {
     const p = document.createElement("p");
@@ -94,7 +127,10 @@
         {
           method: "POST",
           headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-          body: JSON.stringify({ contents: history })
+          body: JSON.stringify(bookText ? {
+            systemInstruction: { parts: [{ text: "Answer questions about the following text, " + bookName + ". Quote it where helpful.\n\n" + bookText }] },
+            contents: history
+          } : { contents: history })
         }
       );
       const data = await res.json();
