@@ -36,6 +36,7 @@
     <label id="chronoLabel" hidden><input type="checkbox" id="chrono"> Chronological</label>
     <label><input type="checkbox" value="themes"> Themes</label>
     <label><input type="checkbox" value="characters"> Characters</label>
+    <label><input type="checkbox" value="setting"> Setting</label>
     <label><input type="checkbox" value="symbols"> Symbols</label>
     <label><input type="checkbox" value="other"> Other</label>
   </span>
@@ -164,13 +165,16 @@
     themes: "the themes: the big ideas, messages and questions the work explores",
     characters: "the characters: who they are, what drives them, how they change and relate to each other",
     symbols: "the symbols: important objects, images and motifs, what they stand for, and how their meaning develops",
-    other: "other aspects such as setting, style, narration and historical context"
+    setting: "the setting: the important places, what they are like, and what happens in them",
+    other: "other aspects such as style, narration and historical context"
   };
   function systemPrompt() {
     const parts = [];
-    const chosen = topicBoxes.filter(c => c.checked).map(c => TOPICS[c.value]);
+    const chosen = persona ? [TOPICS[persona.topic]] : topicBoxes.filter(c => c.checked).map(c => TOPICS[c.value]);
+    const pp = personaPrompt();
+    if (pp) parts.push(pp);
     if (chosen.length) parts.push("Focus your answers on " + chosen.join("; and ") + ".");
-    if (plotBox.checked && chronoEl.checked) parts.push("Discuss the plot chronologically: go through events in story order from the beginning to the end, one part at a time, and when asking the user questions, ask about events in that order, picking up where the conversation left off.");
+    if (plotBox.checked && chronoEl.checked && (!persona || persona.topic === "plot")) parts.push("Discuss the plot chronologically: go through events in story order from the beginning to the end, one part at a time, and when asking the user questions, ask about events in that order, picking up where the conversation left off.");
     const g = guideText();
     parts.push("When the user asks you to ask them a question, ask one question at a time, wait for their answer, then give brief feedback before the next question." +
       (g ? " Use this study guide from the user's notes to choose what to ask about:\n\n" + g : ""));
@@ -181,7 +185,7 @@
 
   // Notes/questions.md is a guide for which questions Gemini asks.
   // Structure: "## Book" > "### Plot|Themes|Characters|Other" > any notes.
-  let guide = {};
+  let guide = {}, guidePreamble = [];
   async function loadGuide() {
     try {
       const res = await fetch("../Notes/questions.md", { cache: "no-cache" });
@@ -191,24 +195,65 @@
         const t = line.trim();
         if (t.startsWith("### ")) { topic = t.slice(4).trim().toLowerCase(); continue; }
         if (t.startsWith("## ")) { book = t.slice(3).trim(); topic = null; continue; }
-        if (!book || !topic || !t) continue;
+        if (!book) { if (t) guidePreamble.push(line); continue; }
+        if (!topic || !t) continue;
         ((guide[book] ||= {})[topic] ||= []).push(line);
       }
     } catch {}
   }
-  function guideText() {
+  function guideBook() {
     const key = textEl.selectedOptions[0]?.dataset.q;
-    if (!key) return "";
-    const book = Object.keys(guide).find(h => h.toLowerCase().startsWith(key.toLowerCase()));
+    return key ? Object.keys(guide).find(h => h.toLowerCase().startsWith(key.toLowerCase())) : null;
+  }
+  function guideText() {
+    const book = guideBook();
     if (!book) return "";
-    let topics = topicBoxes.filter(c => c.checked).map(c => c.value);
+    let topics = persona ? [persona.topic] : topicBoxes.filter(c => c.checked).map(c => c.value);
     if (!topics.length) topics = topicBoxes.map(c => c.value);
-    return topics.filter(t => guide[book][t]?.length)
+    const body = topics.filter(t => guide[book][t]?.length)
       .map(t => "### " + t[0].toUpperCase() + t.slice(1) + "\n" + guide[book][t].join("\n")).join("\n\n");
+    return body ? (guidePreamble.length ? guidePreamble.join("\n") + "\n\n" : "") + body : "";
+  }
+  // Character names: the "- Name" lines at the top of the book's ### Characters section,
+  // before its first #### subheading. A "- Name: role" line also works.
+  function bookCharacters() {
+    const book = guideBook(), out = [];
+    for (const l of (book && guide[book].characters) || []) {
+      if (l.trim().startsWith("#")) break;
+      const m = l.match(/^\s*[-*+]\s+([^:]+?)\s*(?::\s*(.+))?$/);
+      if (m) out.push({ name: m[1].replace(/\*/g, "").trim(), role: m[2] || "" });
+    }
+    return out;
+  }
+
+  // Who the AI is in the chat: a name per topic, or a character from the book for Characters.
+  // With several topics ticked, each new question rotates to the next one.
+  const PERSONAS = { plot: "Lore Master", themes: "The Philosopher", setting: "The Cartographer", symbols: "The Oracle", other: "The Archivist" };
+  let persona = null, personaTurn = 0;
+  function pickPersona() {
+    const ticked = topicBoxes.filter(c => c.checked).map(c => c.value);
+    if (!ticked.length) { persona = null; return; }
+    const topic = ticked[personaTurn++ % ticked.length];
+    if (topic === "characters") {
+      const chars = bookCharacters().filter(c => c.name !== persona?.name);
+      const c = chars.length ? chars[Math.floor(Math.random() * chars.length)] : null;
+      persona = { topic, name: c ? c.name : "A Character", role: c ? c.role : "" };
+    } else {
+      persona = { topic, name: PERSONAS[topic] };
+    }
+  }
+  function personaPrompt() {
+    if (!persona) return "";
+    if (persona.topic === "characters") {
+      return persona.name !== "A Character"
+        ? "You are " + persona.name + (persona.role ? " (" + persona.role + ")" : "") + " from " + bookName + ". Stay in character and speak in the first person. Ask the user questions from your own perspective about your life and choices in the story, for example \"What do I do after ...?\" or \"What happens to me during chapter ...?\", and give feedback in character."
+        : "Choose a major character from " + bookName + ", begin your first message with their name in brackets like [Name], then stay in character, speak in the first person, and ask the user questions from that character's perspective.";
+    }
+    return "You are \"" + persona.name + "\", a guide who asks the user about " + TOPICS[persona.topic] + ". Stay in this role.";
   }
   loadGuide();
   const QUIZ = "Ask me one question about this.";
-  $("quiz").onclick = () => send(QUIZ);
+  $("quiz").onclick = () => { pickPersona(); send(QUIZ); };
 
   // Start quizzing on its own when the book or topics change (after a short pause, so several ticks count as one).
   let quizTimer = null, busy = false;
@@ -216,6 +261,7 @@
     clearTimeout(quizTimer);
     quizTimer = setTimeout(() => {
       if (!bookText || $("bar").hidden || busy) return;
+      pickPersona();
       send(QUIZ, false);
     }, 1200);
   }
@@ -280,7 +326,7 @@
     if (show) add("You", text);
     busy = true;
     history.push({ role: "user", text });
-    const reply = add(info.name, "...");
+    const reply = add(persona ? persona.name : info.name, "...");
     try {
       const model = modelEl.value.trim() || info.defaultModel;
       const out = (await (provider === "openai" ? callOpenAI : callGemini)(model, systemPrompt())) || "(no reply)";
