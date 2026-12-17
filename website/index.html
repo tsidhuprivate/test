@@ -93,6 +93,7 @@
       }
       $("pw").value = "";
       showUnlocked(true);
+      autoQuiz();
     } catch { add("Error", "Wrong password."); }
     $("unlock").textContent = "Unlock";
   }
@@ -120,7 +121,8 @@
       const res = await fetch("../texts/" + file);
       if (!res.ok) throw new Error("couldn't load " + file + " (" + res.status + ")");
       bookText = await res.text();
-      note.lastChild.textContent = bookName + " loaded. Ask anything about it.";
+      note.lastChild.textContent = bookName + " loaded.";
+      autoQuiz();
     } catch (err) {
       bookName = "";
       note.firstChild.textContent = "Error";
@@ -133,12 +135,12 @@
   const topicBoxes = [...document.querySelectorAll("#topics input[value]")];
   const plotBox = topicBoxes.find(c => c.value === "plot"), chronoEl = $("chrono");
   chronoEl.checked = localStorage.getItem("geminiChrono") === "1";
-  chronoEl.onchange = () => localStorage.setItem("geminiChrono", chronoEl.checked ? "1" : "");
+  chronoEl.onchange = () => { localStorage.setItem("geminiChrono", chronoEl.checked ? "1" : ""); autoQuiz(); };
   const showChrono = () => { $("chronoLabel").hidden = !plotBox.checked; };
   const savedTopics = (localStorage.getItem("geminiTopics") || "").split(",");
   topicBoxes.forEach(cb => {
     cb.checked = savedTopics.includes(cb.value);
-    cb.onchange = () => { localStorage.setItem("geminiTopics", topicBoxes.filter(c => c.checked).map(c => c.value).join(",")); showChrono(); };
+    cb.onchange = () => { localStorage.setItem("geminiTopics", topicBoxes.filter(c => c.checked).map(c => c.value).join(",")); showChrono(); autoQuiz(); };
   });
   showChrono();
   const TOPICS = {
@@ -189,7 +191,18 @@
       .map(t => "### " + t[0].toUpperCase() + t.slice(1) + "\n" + guide[book][t].join("\n")).join("\n\n");
   }
   loadGuide();
-  $("quiz").onclick = () => send("Ask me one question about this.");
+  const QUIZ = "Ask me one question about this.";
+  $("quiz").onclick = () => send(QUIZ);
+
+  // Start quizzing on its own when the book or topics change (after a short pause, so several ticks count as one).
+  let quizTimer = null, busy = false;
+  function autoQuiz() {
+    clearTimeout(quizTimer);
+    quizTimer = setTimeout(() => {
+      if (!bookText || $("bar").hidden || busy) return;
+      send(QUIZ, false);
+    }, 1200);
+  }
 
   function add(who, text) {
     const p = document.createElement("p");
@@ -245,10 +258,11 @@
   }
 
   // Returns true if the model answered.
-  async function send(text) {
+  async function send(text, show = true) {
     const provider = providerEl.value, info = PROVIDERS[provider];
     if (!(provider === "openai" ? openaiKey : apiKey)) { showUnlocked(false); add("Error", "Enter the password and press Unlock first."); return false; }
-    add("You", text);
+    if (show) add("You", text);
+    busy = true;
     history.push({ role: "user", text });
     const reply = add(info.name, "...");
     try {
@@ -256,11 +270,13 @@
       const out = (await (provider === "openai" ? callOpenAI : callGemini)(model, systemPrompt())) || "(no reply)";
       reply.lastChild.textContent = out;
       history.push({ role: "assistant", text: out });
+      busy = false;
       return true;
     } catch (err) {
       history.pop();
       reply.firstChild.textContent = "Error";
       reply.lastChild.textContent = err.message;
+      busy = false;
       return false;
     }
   }
