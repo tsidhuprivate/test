@@ -15,6 +15,8 @@
   button { cursor: pointer; white-space: nowrap; }
   button:hover { background: #000; color: #fff; }
   #pw, #model, #msg { flex: 1; }
+  #books { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; white-space: nowrap; width: 100%; }
+  #books input { accent-color: #000; }
   #topics { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; white-space: nowrap; }
   header select, header input { min-width: 0; max-width: 100%; }
   header { overflow-x: hidden; }
@@ -33,21 +35,20 @@
 <header id="bar" hidden>
   <span id="topics">
     <label><input type="checkbox" value="plot"> Plot</label>
-    <label id="chronoLabel" hidden><input type="checkbox" id="chrono"> Chronological</label>
     <label><input type="checkbox" value="themes"> Themes</label>
     <label><input type="checkbox" value="characters"> Characters</label>
     <label><input type="checkbox" value="setting"> Setting</label>
     <label><input type="checkbox" value="symbols"> Symbols</label>
+    <label><input type="checkbox" value="passages"> Passages</label>
     <label><input type="checkbox" value="other"> Other</label>
   </span>
-  <select id="text">
-    <option value="">No text</option>
-    <option value="frankenstein_1818.txt" data-q="Frankenstein">Frankenstein (Mary Shelley)</option>
-    <option value="the_time_machine_1895.txt" data-q="The Time Machine">The Time Machine (H. G. Wells)</option>
-    <option value="the_girl_who_was_plugged_in.txt" data-q="The Girl Who Was Plugged In">The Girl Who Was Plugged In (James Tiptree Jr.)</option>
-    <option value="speech_sounds.txt" data-q="Speech Sounds">Speech Sounds (Octavia E. Butler)</option>
-    <option value="binti_complete_trilogy.txt" data-q="Binti">Binti trilogy (Nnedi Okorafor)</option>
-  </select>
+  <span id="books">
+    <label><input type="checkbox" value="frankenstein_1818.txt" data-q="Frankenstein" data-name="Frankenstein (Mary Shelley)"> Frankenstein</label>
+    <label><input type="checkbox" value="the_time_machine_1895.txt" data-q="The Time Machine" data-name="The Time Machine (H. G. Wells)"> The Time Machine</label>
+    <label><input type="checkbox" value="the_girl_who_was_plugged_in.txt" data-q="The Girl Who Was Plugged In" data-name="The Girl Who Was Plugged In (James Tiptree Jr.)"> The Girl Who Was Plugged In</label>
+    <label><input type="checkbox" value="speech_sounds.txt" data-q="Speech Sounds" data-name="Speech Sounds (Octavia E. Butler)"> Speech Sounds</label>
+    <label><input type="checkbox" value="binti_complete_trilogy.txt" data-q="Binti" data-name="Binti trilogy (Nnedi Okorafor)"> Binti</label>
+  </span>
   <select id="provider">
     <option value="gemini">Gemini</option>
     <option value="openai">OpenAI</option>
@@ -123,49 +124,64 @@
   };
 
   let history = [];
-  let bookText = "", bookName = "";
+  // Selected books: [{ file, key, name, text }]. Plot allows only one book at a time.
+  let books = [], passage = null;
+  const bookTexts = {};
+  const bookBoxes = [...document.querySelectorAll("#books input")];
+  const bookNames = () => books.map(b => b.name).join(", ");
 
-  const textEl = $("text");
-  async function loadText() {
-    const file = textEl.value;
-    localStorage.setItem("geminiText", file);
-    history = []; log.textContent = "";
-    bookText = ""; bookName = "";
-    if (!file) return;
-    bookName = textEl.selectedOptions[0].textContent;
-    const note = add("Text", "Loading " + bookName + "...");
+  async function loadBooks() {
+    const picked = bookBoxes.filter(c => c.checked);
+    localStorage.setItem("books", picked.map(c => c.value).join(","));
+    history = []; log.textContent = ""; books = []; passage = null;
+    if (!picked.length) return;
+    const note = add("Text", "Loading " + picked.map(c => c.dataset.name).join(", ") + "...");
     try {
-      const res = await fetch("../texts/" + file);
-      if (!res.ok) throw new Error("couldn't load " + file + " (" + res.status + ")");
-      bookText = await res.text();
-      note.lastChild.textContent = bookName + " loaded.";
+      for (const c of picked) {
+        if (!bookTexts[c.value]) {
+          const res = await fetch("../texts/" + c.value);
+          if (!res.ok) throw new Error("couldn't load " + c.value + " (" + res.status + ")");
+          bookTexts[c.value] = await res.text();
+        }
+      }
+      if (bookBoxes.filter(c => c.checked).map(c => c.value).join() !== picked.map(c => c.value).join()) return; // changed while loading
+      books = picked.map(c => ({ file: c.value, key: c.dataset.q, name: c.dataset.name, text: bookTexts[c.value] }));
+      note.lastChild.textContent = bookNames() + " loaded.";
       autoQuiz();
     } catch (err) {
-      bookName = "";
       note.firstChild.textContent = "Error";
       note.lastChild.textContent = err.message;
     }
   }
-  textEl.value = localStorage.getItem("geminiText") || "";
-  textEl.onchange = loadText;
+  // With Plot ticked, ticking a book unticks the others.
+  function onePlotBook(keep) {
+    if (!plotBox.checked) return;
+    bookBoxes.forEach(c => { if (c !== keep && c.checked && (keep || c !== bookBoxes.find(x => x.checked))) c.checked = false; });
+  }
+  const savedBooks = (localStorage.getItem("books") || localStorage.getItem("geminiText") || "").split(",");
+  bookBoxes.forEach(cb => {
+    cb.checked = savedBooks.includes(cb.value);
+    cb.onchange = () => { if (cb.checked) onePlotBook(cb); loadBooks(); };
+  });
 
   const topicBoxes = [...document.querySelectorAll("#topics input[value]")];
-  const plotBox = topicBoxes.find(c => c.value === "plot"), chronoEl = $("chrono");
-  chronoEl.checked = localStorage.getItem("geminiChrono") === "1";
-  chronoEl.onchange = () => { localStorage.setItem("geminiChrono", chronoEl.checked ? "1" : ""); autoQuiz(); };
-  const showChrono = () => { $("chronoLabel").hidden = !plotBox.checked; };
+  const plotBox = topicBoxes.find(c => c.value === "plot");
   const savedTopics = (localStorage.getItem("geminiTopics") || "").split(",");
   topicBoxes.forEach(cb => {
     cb.checked = savedTopics.includes(cb.value);
-    cb.onchange = () => { localStorage.setItem("geminiTopics", topicBoxes.filter(c => c.checked).map(c => c.value).join(",")); showChrono(); autoQuiz(); };
+    cb.onchange = () => {
+      localStorage.setItem("geminiTopics", topicBoxes.filter(c => c.checked).map(c => c.value).join(","));
+      if (cb === plotBox && cb.checked && bookBoxes.filter(c => c.checked).length > 1) { onePlotBook(null); loadBooks(); return; }
+      autoQuiz();
+    };
   });
-  showChrono();
   const TOPICS = {
     plot: "the plot: what happens, the order of events, and how the story is structured",
     themes: "the themes: the big ideas, messages and questions the work explores",
     characters: "the characters: who they are, what drives them, how they change and relate to each other",
     symbols: "the symbols: important objects, images and motifs, what they stand for, and how their meaning develops",
     setting: "the setting: the important places, what they are like, and what happens in them",
+    passages: "passages: identifying which text a passage comes from and explaining what is happening in it",
     other: "other aspects such as style, narration and historical context"
   };
   function systemPrompt() {
@@ -174,14 +190,15 @@
     const pp = personaPrompt();
     if (pp) parts.push(pp);
     if (chosen.length) parts.push("Focus your answers on " + chosen.join("; and ") + ".");
-    if (plotBox.checked && chronoEl.checked && (!persona || persona.topic === "plot")) parts.push("Discuss the plot chronologically: go through events in story order from the beginning to the end, one part at a time, and when asking the user questions, ask about events in that order, picking up where the conversation left off.");
+    if (plotBox.checked && (!persona || persona.topic === "plot")) parts.push("Discuss the plot chronologically: go through events in story order from the beginning to the end, one part at a time, and when asking the user questions, ask about events in that order, picking up where the conversation left off.");
     const g = guideText();
     parts.push("When the user asks you to ask them a question, ask one question at a time, wait for their answer, then give brief feedback before the next question." +
       (g ? " Use this study guide from the user's notes to choose what to ask about:\n\n" + g : ""));
-    if (bookText) parts.push("Answer questions about the following text, " + bookName + ". Quote it where helpful.\n\n" + bookText);
+    for (const b of books) parts.push("Answer questions about the following text, " + b.name + ". Quote it where helpful.\n\n" + b.text);
     return parts.join("\n\n");
   }
-  loadText();
+  onePlotBook(null);
+  loadBooks();
 
   // Notes/questions.md is a guide for which questions Gemini asks.
   // Structure: "## Book" > "### Plot|Themes|Characters|Other" > any notes.
@@ -201,23 +218,23 @@
       }
     } catch {}
   }
-  function guideBook() {
-    const key = textEl.selectedOptions[0]?.dataset.q;
-    return key ? Object.keys(guide).find(h => h.toLowerCase().startsWith(key.toLowerCase())) : null;
-  }
+  const guideBook = key => key ? Object.keys(guide).find(h => h.toLowerCase().startsWith(key.toLowerCase())) : null;
   function guideText() {
-    const book = guideBook();
-    if (!book) return "";
+    // A character persona only needs its own book's section.
+    const keys = persona?.book ? [persona.book.key] : books.map(b => b.key);
     let topics = persona ? [persona.topic] : topicBoxes.filter(c => c.checked).map(c => c.value);
     if (!topics.length) topics = topicBoxes.map(c => c.value);
-    const body = topics.filter(t => guide[book][t]?.length)
-      .map(t => "### " + t[0].toUpperCase() + t.slice(1) + "\n" + guide[book][t].join("\n")).join("\n\n");
+    const body = keys.map(guideBook).filter(Boolean).map(book => {
+      const secs = topics.filter(t => guide[book][t]?.length)
+        .map(t => "### " + t[0].toUpperCase() + t.slice(1) + "\n" + guide[book][t].join("\n")).join("\n\n");
+      return secs ? "## " + book + "\n\n" + secs : "";
+    }).filter(Boolean).join("\n\n");
     return body ? (guidePreamble.length ? guidePreamble.join("\n") + "\n\n" : "") + body : "";
   }
   // Character names: the "- Name" lines at the top of the book's ### Characters section,
   // before its first #### subheading. A "- Name: role" line also works.
-  function bookCharacters() {
-    const book = guideBook(), out = [];
+  function bookCharacters(key) {
+    const book = guideBook(key), out = [];
     for (const l of (book && guide[book].characters) || []) {
       if (l.trim().startsWith("#")) break;
       const m = l.match(/^\s*[-*+]\s+([^:]+?)\s*(?::\s*(.+))?$/);
@@ -228,16 +245,17 @@
 
   // Who the AI is in the chat: a name per topic, or a character from the book for Characters.
   // With several topics ticked, each new question rotates to the next one.
-  const PERSONAS = { plot: "Lore Master", themes: "The Philosopher", setting: "The Cartographer", symbols: "The Oracle", other: "The Archivist" };
+  const PERSONAS = { plot: "Lore Master", themes: "The Philosopher", setting: "The Cartographer", symbols: "The Oracle", passages: "The Scribe", other: "The Archivist" };
   let persona = null, personaTurn = 0;
   function pickPersona() {
     const ticked = topicBoxes.filter(c => c.checked).map(c => c.value);
     if (!ticked.length) { persona = null; return; }
     const topic = ticked[personaTurn++ % ticked.length];
     if (topic === "characters") {
-      const chars = bookCharacters().filter(c => c.name !== persona?.name);
-      const c = chars.length ? chars[Math.floor(Math.random() * chars.length)] : null;
-      persona = { topic, name: c ? c.name : "A Character", role: c ? c.role : "" };
+      const book = pick(books);
+      const chars = bookCharacters(book?.key).filter(c => c.name !== persona?.name);
+      const c = pick(chars);
+      persona = { topic, book, name: c ? c.name : "A Character", role: c ? c.role : "" };
     } else {
       persona = { topic, name: PERSONAS[topic] };
     }
@@ -246,23 +264,60 @@
     if (!persona) return "";
     if (persona.topic === "characters") {
       return persona.name !== "A Character"
-        ? "You are " + persona.name + (persona.role ? " (" + persona.role + ")" : "") + " from " + bookName + ". Stay in character and speak in the first person. Ask the user questions from your own perspective about your life and choices in the story, for example \"What do I do after ...?\" or \"What happens to me during chapter ...?\", and give feedback in character."
-        : "Choose a major character from " + bookName + ", begin your first message with their name in brackets like [Name], then stay in character, speak in the first person, and ask the user questions from that character's perspective.";
+        ? "You are " + persona.name + (persona.role ? " (" + persona.role + ")" : "") + " from " + persona.book.name + ". Stay in character and speak in the first person. Ask the user questions from your own perspective about your life and choices in the story, for example \"What do I do after ...?\" or \"What happens to me during chapter ...?\", and give feedback in character."
+        : "Choose a major character from " + (persona.book ? persona.book.name : "the text") + ", begin your first message with their name in brackets like [Name], then stay in character, speak in the first person, and ask the user questions from that character's perspective.";
+    }
+    if (persona.topic === "passages") {
+      return "You are \"" + persona.name + "\". You showed the user a passage and asked them to say which text it comes from and to describe what is happening in it." +
+        (passage ? " The passage is from " + passage.book.name + ". It was:\n\n" + passage.text + "\n\nWhen they answer, say whether they identified the text correctly, then give feedback on their description, explaining where in the story the passage falls and what is happening. Don't reveal the answer before they try. After your feedback, tell them to press \"Ask me a question\" for a new question." : "");
     }
     return "You are \"" + persona.name + "\", a guide who asks the user about " + TOPICS[persona.topic] + ". Stay in this role.";
   }
   loadGuide();
+  const pick = a => a.length ? a[Math.floor(Math.random() * a.length)] : null;
+
+  // A random passage of a few sentences from one of the selected texts, skipping the front and back matter.
+  function randomPassage() {
+    for (let tries = 0; tries < 30; tries++) {
+      const book = pick(books);
+      if (!book) return null;
+      const t = book.text.replace(/\s+/g, " ");
+      let i = Math.floor(t.length * (0.05 + Math.random() * 0.88));
+      const m = /[.!?]["'’”]? (?=["'‘“]?[A-Z])/g; m.lastIndex = i;
+      if (!m.exec(t)) continue;
+      i = m.lastIndex;
+      let j = i, n = 0;
+      while (n < 3) { m.lastIndex = j; if (!m.exec(t)) break; j = m.lastIndex; n++; }
+      const text = t.slice(i, j).trim();
+      if (n < 3 || text.length < 150 || text.length > 900 || /[_*#|<>]|\.{4}|\b(CHAPTER|Chapter|VOL)\b/.test(text)) continue;
+      return { book, text };
+    }
+    return null;
+  }
+
   const QUIZ = "Ask me one question about this.";
-  $("quiz").onclick = () => { pickPersona(); send(QUIZ); };
+  // Ask a new question: Passages are picked here and shown directly; other topics ask the model.
+  function quiz(show) {
+    pickPersona();
+    if (persona?.topic === "passages") {
+      passage = randomPassage();
+      if (!passage) { add(persona.name, "Couldn't find a passage. Pick a text first."); return; }
+      const q = "Here is a passage:\n\n\u201c" + passage.text + "\u201d\n\nWhich text is it from, and what is happening in it?";
+      history.push({ role: "user", text: QUIZ }, { role: "assistant", text: q });
+      add(persona.name, q);
+      return;
+    }
+    send(QUIZ, show);
+  }
+  $("quiz").onclick = () => quiz(true);
 
   // Start quizzing on its own when the book or topics change (after a short pause, so several ticks count as one).
   let quizTimer = null, busy = false;
   function autoQuiz() {
     clearTimeout(quizTimer);
     quizTimer = setTimeout(() => {
-      if (!bookText || $("bar").hidden || busy) return;
-      pickPersona();
-      send(QUIZ, false);
+      if (!books.length || $("bar").hidden || busy) return;
+      quiz(false);
     }, 1200);
   }
 
@@ -277,7 +332,7 @@
     return p;
   }
 
-  $("clear").onclick = () => { history = []; log.textContent = ""; };
+  $("clear").onclick = () => { history = []; log.textContent = ""; passage = null; };
 
   $("f").onsubmit = e => {
     e.preventDefault();
