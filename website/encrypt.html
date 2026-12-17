@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encrypt key</title>
+<style>
+  body { margin: 0; padding: 16px; background: #fff; color: #000; font: 16px/1.5 monospace; max-width: 640px; }
+  input, button, textarea { font: inherit; color: #000; background: #fff; border: 1px solid #000; padding: 6px 8px; width: 100%; margin-bottom: 8px; box-sizing: border-box; }
+  button { cursor: pointer; } button:hover { background: #000; color: #fff; }
+  textarea { height: 6em; }
+</style>
+</head>
+<body>
+<p>Runs only in this browser. Nothing you type here is sent anywhere.</p>
+<input id="key" type="password" placeholder="Gemini API key">
+<input id="pw" type="password" placeholder="Password (long and unique)">
+<input id="pw2" type="password" placeholder="Password again">
+<button id="go">Encrypt</button>
+<textarea id="out" readonly placeholder="Encrypted key appears here"></textarea>
+<p id="msg"></p>
+<script src="crypto.js"></script>
+<script>
+  document.getElementById("go").onclick = async () => {
+    const key = document.getElementById("key").value.trim();
+    const pw = document.getElementById("pw").value;
+    const msg = document.getElementById("msg"), out = document.getElementById("out");
+    out.value = "";
+    if (!key || !pw) { msg.textContent = "Fill in the key and the password."; return; }
+    if (pw !== document.getElementById("pw2").value) { msg.textContent = "Passwords don't match."; return; }
+    msg.textContent = "Encrypting...";
+    out.value = await encryptSecret(key, pw);
+    msg.textContent = "Done. Put this text in ENCRYPTED_KEY in website/index.html. It is safe to share; only the password unlocks it.";
+  };
+</script>
+</body>
+</html>

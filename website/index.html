@@ -12,31 +12,56 @@
   input, button { font: inherit; color: #000; background: #fff; border: 1px solid #000; padding: 6px 8px; }
   button { cursor: pointer; }
   button:hover { background: #000; color: #fff; }
-  #key { flex: 1; }
-  #msg { flex: 1; }
+  #pw, #model, #msg { flex: 1; }
   #log { flex: 1; overflow-y: auto; padding: 8px; }
   .m { margin: 0 0 12px; white-space: pre-wrap; }
   .m b { display: block; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<header>
-  <input id="key" type="password" placeholder="Gemini API key (saved in this browser only)">
+<header id="lock">
+  <input id="pw" type="password" placeholder="Password">
+  <button id="unlock" type="button">Unlock</button>
+</header>
+<header id="bar" hidden>
   <input id="model" placeholder="model">
   <button id="clear" type="button">Clear chat</button>
+  <button id="lockbtn" type="button">Lock</button>
 </header>
 <div id="log"></div>
 <form id="f">
-  <input id="msg" autocomplete="off" placeholder="Type a message" autofocus>
+  <input id="msg" autocomplete="off" placeholder="Type a message">
   <button>Send</button>
 </form>
+<script src="crypto.js"></script>
 <script>
+  // Encrypted Gemini key. Make it with encrypt.html; only the password can unlock it.
+  const ENCRYPTED_KEY = "7Jfjd+5l3SMf/1JOIZS1dzBx+cn5l/Y0jwQXnjLfmVmXiu0YxOx7AXmB2z1E2y9HMFqQLdUXKgXXbyyCyMHn9jMkjePU8xFjgCCcx2+mCgoTym9TJYyxTeJR8eZXrd5i+Q==";
+
   const $ = id => document.getElementById(id);
-  const keyEl = $("key"), modelEl = $("model"), log = $("log");
-  keyEl.value = localStorage.getItem("geminiKey") || "";
+  const modelEl = $("model"), log = $("log");
+  let apiKey = localStorage.getItem("geminiKey") || "";
   modelEl.value = localStorage.getItem("geminiModel") || "gemini-flash-latest";
-  keyEl.onchange = () => localStorage.setItem("geminiKey", keyEl.value.trim());
   modelEl.onchange = () => localStorage.setItem("geminiModel", modelEl.value.trim());
+
+  function showUnlocked(on) { $("lock").hidden = on; $("bar").hidden = !on; (on ? $("msg") : $("pw")).focus(); }
+  showUnlocked(!!apiKey);
+
+  async function unlock() {
+    if (!ENCRYPTED_KEY) { add("Error", "No encrypted key set up yet. Use encrypt.html first."); return; }
+    $("unlock").textContent = "...";
+    try {
+      apiKey = await decryptSecret(ENCRYPTED_KEY, $("pw").value);
+      localStorage.setItem("geminiKey", apiKey);
+      $("pw").value = "";
+      showUnlocked(true);
+    } catch { add("Error", "Wrong password."); }
+    $("unlock").textContent = "Unlock";
+  }
+  $("unlock").onclick = unlock;
+  $("pw").onkeydown = e => { if (e.key === "Enter") unlock(); };
+  $("lockbtn").onclick = () => { apiKey = ""; localStorage.removeItem("geminiKey"); showUnlocked(false); };
 
   let history = [];
 
@@ -56,9 +81,8 @@
   $("f").onsubmit = async e => {
     e.preventDefault();
     const text = $("msg").value.trim();
-    const key = keyEl.value.trim();
     if (!text) return;
-    if (!key) { add("Error", "Paste your Gemini API key at the top first."); return; }
+    if (!apiKey) { add("Error", "Enter the password and press Unlock first."); return; }
     $("msg").value = "";
     add("You", text);
     history.push({ role: "user", parts: [{ text }] });
@@ -69,7 +93,7 @@
         "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent",
         {
           method: "POST",
-          headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+          headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
           body: JSON.stringify({ contents: history })
         }
       );
