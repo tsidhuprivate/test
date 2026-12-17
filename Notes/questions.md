@@ -42,6 +42,10 @@
 - Volume III, Chapter VI
 - Volume III, Chapter VII
 
+#### Question guidance (for the LLM)
+
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`.
+
 ### Themes
 
 ### Characters
@@ -97,6 +101,10 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 - Chapter 12
 - Epilogue
 
+#### Question guidance (for the LLM)
+
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`.
+
 ### Themes
 
 ### Characters
@@ -135,6 +143,10 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 
 No chapters; the story runs as one continuous piece.
 
+#### Question guidance (for the LLM)
+
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are chapter-like units of events (a scene, section or major event). Base them on the full text in `texts/`.
+
 ### Themes
 
 ### Characters
@@ -171,6 +183,10 @@ Replace `X` with any character listed above and `N` with a chapter number (in th
 ### Plot
 
 No chapters; the story runs as one continuous piece.
+
+#### Question guidance (for the LLM)
+
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". This story has no chapters, so X and Y are chapter-like units of events (a scene, section or major event). Base them on the full text in `texts/`.
 
 ### Themes
 
@@ -240,6 +256,10 @@ No chapters; a short story printed after Binti in this collection.
 - Chapter 12: President Haras
 - Chapter 13: Medical
 - Chapter 14: Shape Shifter
+
+#### Question guidance (for the LLM)
+
+Write plot questions about cause and sequence, such as "After X happens, what happens?" or "Does X occurring lead to Y occurring?". Here X and Y are a chapter from the list above or a chapter-like unit of events (a scene, section or major event). Base them on the full text in `texts/`.
 
 ### Themes
 
