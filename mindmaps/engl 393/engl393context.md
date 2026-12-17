@@ -21,3 +21,9 @@ Course-related context for the ENGL 393 mind maps. Mind map format and node type
 ## To do
 
 - Course themes, concepts and other context, to be provided
+
+## Binti plot mind map (`bintimindmap.md`)
+
+- Root: Binti: The Complete Trilogy (`ROOT`, `:::title`)
+- The three books flow down in publication order, each `:::subtitle` with its year as a caption: Binti, 2015 (`B1`) → Binti: Home, 2017 (`B2`) → Binti: The Night Masquerade, 2018 (`B3`)
+- To do: plot of each book
